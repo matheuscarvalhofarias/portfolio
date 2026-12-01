@@ -6,7 +6,7 @@
 
 <html>
 
-<head><script src="/local-doodles.js"></script>
+<head><script src="/case-navigation.js"></script><script src="/local-doodles.js"></script>
 
 	<meta charset="utf-8">
 
@@ -654,9 +654,23 @@
 
 	
 
-<link rel="stylesheet" href="/hero-fixes.css"></head>
+<link rel="stylesheet" href="/hero-fixes.css"><style id="home-loading-style">
+#home-loading{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#fff;color:#242424;font-family:system-ui,-apple-system,sans-serif;opacity:1;transition:opacity .2s ease}
+#home-loading.is-ready{opacity:0;pointer-events:none}
+.home-loading-content{text-align:center;padding:24px;max-width:360px}
+.home-loading-mark{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 22px;border-radius:18px;background:#e7702b;color:white;font-size:28px;font-weight:750;box-shadow:0 8px 24px #e7702b24}
+.home-loading-title{font-size:18px;font-weight:650;margin:0 0 8px}
+.home-loading-status{font-size:14px;line-height:1.5;color:#686868;margin:0}
+.home-loading-track{width:120px;height:3px;overflow:hidden;background:#f5e7df;border-radius:3px;margin:24px auto 0}
+.home-loading-track::after{content:"";display:block;width:45%;height:100%;background:#e7702b;border-radius:3px;animation:home-loading-slide 1.3s ease-in-out infinite}
+.home-loading-actions{margin-top:20px}.home-loading-actions[hidden]{display:none}
+.home-loading-actions button{font:inherit;font-size:14px;padding:8px 12px;margin:4px;border:1px solid #ddd;border-radius:8px;background:#fff;color:#333;cursor:pointer}
+.home-loading-actions button:focus-visible{outline:2px solid #e7702b;outline-offset:3px}
+@keyframes home-loading-slide{0%{transform:translateX(-110%)}100%{transform:translateX(330%)}}
+@media(prefers-reduced-motion:reduce){#home-loading{transition:none}.home-loading-track::after{animation:none;margin:auto}}
+</style><noscript><style>#home-loading{display:none}</style></noscript><script defer src="/home-loading.js"></script><style>html.returning-home #home-loading{display:none!important}html.returning-home [style*="2147483001"]{display:none!important}html.returning-home [data-framer-appear-id]{opacity:1!important}</style></head>
 
-<body>
+<body><div id="home-loading"><div class="home-loading-content"><div class="home-loading-mark" aria-hidden="true">M</div><p class="home-loading-title">Preparando o portfólio</p><p class="home-loading-status" role="status" aria-live="polite">Só um instante, já estamos chegando.</p><div class="home-loading-track" aria-hidden="true"></div><div class="home-loading-actions" hidden><button type="button" data-loading-retry>Tentar novamente</button><button type="button" data-loading-dismiss>Ver conteúdo</button></div></div></div>
 
 	
 

@@ -46,6 +46,21 @@
     }
   ];
 
+  // These cases are standalone HTML pages. Framer's original React click
+  // handlers retain the old routes even after the card href is updated.
+  // Intercept before React handles the event and use the real document route.
+  window.addEventListener('click', event => {
+    const card = event.target instanceof Element ? event.target.closest('a') : null;
+    if (!card) return;
+    const href = card.getAttribute('href') || '';
+    const project = projects.find(p => p.href === href || p.href === card.dataset.mfApplied);
+    if (!project) return;
+    event.stopImmediatePropagation();
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || card.target === '_blank' || card.hasAttribute('download')) return;
+    event.preventDefault();
+    window.location.assign(project.href);
+  }, true);
+
   function applyProject(card, p) {
     if (card.dataset.mfApplied === p.href) return;
     card.dataset.mfApplied = p.href;

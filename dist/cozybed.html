@@ -1,402 +1,91 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
+<head><script src="/case-navigation.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cozybed · Matheus Farias</title>
-  <meta name="description" content="Loja Virtual Imersiva e Customizador de Roupa de Cama Premium para Shopify">
+  <meta name="description" content="Um novo tema Shopify para unir presença visual, minimalismo e conforto.">
   <link rel="icon" href="/assets/framerusercontent.com/images/iCarxQJi4meneNA1AMOUiVj3CY.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=VT323&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #faf9f6;
-      --card-bg: #ffffff;
-      --text: #1a1a1a;
-      --muted: #5f6368;
-      --accent: #0080a5;
-      --border: #e6e4df;
-      --radius: 16px;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    header.site-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(250, 249, 246, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 16px 24px;
-    }
-    .header-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 14px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #fff;
-      transition: all 0.2s ease;
-    }
-    .back-link:hover {
-      background: #f0eee9;
-      transform: translateX(-2px);
-    }
-    .brand {
-      font-family: 'VT323', monospace;
-      font-size: 26px;
-      color: #e7702b;
-      text-decoration: none;
-    }
-    main {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 48px 24px 80px;
-    }
-    .project-header {
-      margin-bottom: 32px;
-    }
-    .badge {
-      display: inline-block;
-      background: #0080a5;
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-    }
-    h1.project-title {
-      font-size: clamp(32px, 5vw, 48px);
-      font-weight: 800;
-      letter-spacing: -1px;
-      line-height: 1.15;
-      margin-bottom: 12px;
-    }
-    p.project-sub {
-      font-size: 20px;
-      color: var(--muted);
-      max-width: 780px;
-      margin-bottom: 24px;
-    }
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 16px;
-      padding: 20px 24px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      margin-bottom: 36px;
-    }
-    .meta-item span {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 4px;
-    }
-    .meta-item strong {
-      font-size: 14px;
-      color: var(--text);
-    }
-    .media-card {
-      background: #000;
-      border-radius: 20px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: 0 12px 36px rgba(0,0,0,0.08);
-      margin-bottom: 48px;
-      position: relative;
-    }
-    .media-card video {
-      width: 100%;
-      height: auto;
-      max-height: 640px;
-      display: block;
-      object-fit: cover;
-      margin: 0 auto;
-    }
-    .media-caption {
-      background: #fff;
-      padding: 14px 20px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .action-row {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      font-size: 14px;
-      font-weight: 600;
-      border-radius: 8px;
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-    .btn-primary {
-      background: #e7702b;
-      color: #fff;
-    }
-    .btn-primary:hover {
-      background: #cf5e1d;
-    }
-    .btn-secondary {
-      background: #fff;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-secondary:hover {
-      background: #f4f3ef;
-    }
-    .case-section {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 36px 32px;
-      margin-bottom: 28px;
-    }
-    .case-section h2 {
-      font-size: 24px;
-      font-weight: 700;
-      margin-bottom: 16px;
-      color: var(--text);
-    }
-    .case-section p {
-      font-size: 16px;
-      color: #333;
-      line-height: 1.7;
-      margin-bottom: 16px;
-    }
-    .case-section p:last-child {
-      margin-bottom: 0;
-    }
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-      margin-top: 20px;
-    }
-    .feature-card {
-      background: #fbfbfa;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-    }
-    .feature-card h3 {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-    .feature-card p {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.6;
-      margin: 0;
-    }
-    .tags-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .tech-tag {
-      background: #f0eee9;
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 999px;
-    }
-    .next-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 60px;
-      padding-top: 32px;
-      border-top: 1px solid var(--border);
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-    footer.site-footer {
-      border-top: 1px solid var(--border);
-      background: #fff;
-      padding: 32px 24px;
-      text-align: center;
-      font-size: 14px;
-      color: var(--muted);
-    }
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      margin-bottom: 12px;
-    }
-    .footer-links a {
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .footer-links a:hover {
-      color: #e7702b;
-    }
-    .video-drop-tip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: #e7702b;
-      font-weight: 600;
-    }
-  </style>
+  <link rel="stylesheet" href="/case-study.css">
 </head>
-<body>
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="/" class="back-link">← Voltar ao Portfólio</a>
-      <a href="/" class="brand">Matheus Farias</a>
-    </div>
-  </header>
-
-  <main>
-    <div class="project-header">
-      <span class="badge">E-commerce & Brand Experience</span>
-      <h1 class="project-title">Cozybed</h1>
-      <p class="project-sub">Loja Virtual Imersiva e Customizador de Roupa de Cama Premium para Shopify</p>
-
-      <div class="action-row">
-        <a href="https://github.com/matheuscarvalhofarias/cozybed-home" target="_blank" class="btn btn-secondary">💻 Ver no GitHub</a>
-      </div>
-    </div>
-
-    <div class="meta-grid">
-      <div class="meta-item">
-        <span>Papel / Função</span>
-        <strong>UI/UX Designer & Full-Stack Developer</strong>
-      </div>
-      <div class="meta-item">
-        <span>Cliente / Projeto</span>
-        <strong>Cozybed Home</strong>
-      </div>
-      <div class="meta-item">
-        <span>Ano</span>
-        <strong>2026</strong>
-      </div>
-      <div class="meta-item">
-        <span>Especialidade</span>
-        <strong>UI/UX & Engenharia</strong>
-      </div>
-    </div>
-
-    <!-- Video Showcase Player -->
-    <div class="media-card">
-      <video src="/assets/projects/cozybed.mp4" poster="" controls loop autoplay muted playsinline></video>
-      <div class="media-caption">
-        <div>
-          <strong>Demonstração do Projeto</strong>
-          <span style="margin-left: 8px;">Vídeo em alta resolução</span>
-        </div>
-        <div class="video-drop-tip">
-          📹 Pronto para seu vídeo gravado: <code style="background:#eee;padding:2px 6px;border-radius:4px;color:#333;">/assets/projects/cozybed.mp4</code>
-        </div>
-      </div>
-    </div>
-
+<body style="--accent:#007e91;--accent-soft:#e4f2f2">
+  <a href="#case-content" class="skip-link">Pular para o conteúdo</a>
+  <nav class="case-navigation" aria-label="Navegação do portfólio">
+    <a href="/" class="back-link" aria-label="Voltar ao portfólio"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>Voltar</a>
+  </nav>
+  <main id="case-content">
+    <section class="project-frame" aria-labelledby="project-title">
+      <span class="frame-label">E-commerce / Tema Shopify / Cozybed</span>
+      <header class="project-header">
+        <h1 class="project-title" id="project-title">Cozybed</h1>
+        <p class="project-sub"><span>Um novo tema Shopify para unir presença visual, minimalismo e conforto.</span></p>
+      </header>
+      <div class="meta-grid"><div class="meta-item"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"/></svg>Minha função</span><strong>UI/UX &amp; Desenvolvimento</strong><small>Design e implementação do tema</small></div><div class="meta-item"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Período</span><strong>2026</strong><small>Ano do projeto</small></div><div class="meta-item"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>Cliente / Projeto</span><strong>Cozybed Home</strong><small>Roupas de cama e conforto</small></div><div class="meta-item"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6 6-2Z"/></svg>Foco</span><strong>Identidade visual &amp; Navegação</strong><small>Minimalismo com presença</small></div></div>
+      <figure class="media-card">
+        <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Cozybed — prévia do projeto</span></div>
+        <video autoplay preload="auto" aria-label="Demonstração do projeto Cozybed" src="/assets/projects/cozybed.mp4"  loop muted playsinline></video>
+        <figcaption>Design e experiência · Cozybed</figcaption>
+      </figure>
+    </section>
+    <section class="case-summary" aria-labelledby="summary-title">
+      <h2 class="section-label" id="summary-title">O projeto em resumo</h2>
+      <div class="summary-grid"><article class="summary-card"><h3>O desafio</h3><p>Criar uma loja que chamasse atenção sem perder a leveza e o conforto associados à marca.</p></article><article class="summary-card"><h3>O que fiz</h3><p>Desenvolvi um novo tema Shopify com composição minimalista, imagens em destaque e hierarquia clara.</p></article><article class="summary-card"><h3>A entrega</h3><p>Um tema personalizado para valorizar os produtos e traduzir a proposta da Cozybed na experiência digital.</p></article></div>
+    </section>
     <!-- Case Study Sections -->
     <section class="case-section">
       <h2>Visão Geral</h2>
-      <p>A Cozybed é uma marca premium de roupas de cama e bem-estar do sono. O projeto envolveu a criação completa da identidade web, experiência de navegação com vídeo de abertura hero, seletor de paletas em tempo real e desenvolvimento do tema sob medida para o ecossistema Shopify.</p>
+      <p>Fui contratado pela Cozybed Home para desenvolver um novo tema para sua loja na Shopify. A proposta era criar um site que chamasse atenção e, ao mesmo tempo, mantivesse uma estética minimalista, em sintonia com o conforto e o cuidado que a marca busca transmitir.</p>
+      <p>Meu trabalho foi traduzir essa proposta em uma experiência digital com personalidade, valorizando os produtos e criando espaço para que imagens, cores e detalhes das roupas de cama fossem os protagonistas.</p>
     </section>
 
     <section class="case-section">
       <h2>O Desafio</h2>
-      <p>Vender itens de cama online exige transmitir conforto tátil e visual. A maioria dos e-commerces tradicionais é estática e não permite ver as combinações de cores e tecidos montados na cama, gerando alta taxa de devolução e abandono de carrinho.</p>
+      <p>O principal desafio era equilibrar impacto visual e simplicidade. O novo tema precisava despertar interesse logo no primeiro contato, sem sobrecarregar a página ou tirar o foco dos produtos.</p>
+      <p>A direção do projeto partiu desse equilíbrio: transmitir a sensação de aconchego da Cozybed por meio de uma apresentação leve, com hierarquia clara e uma navegação intuitiva do primeiro olhar à escolha dos produtos.</p>
     </section>
 
     <section class="case-section">
-      <h2>A Solução & Arquitetura</h2>
-      <p>Desenvolvemos um 'Montador de Cama' interativo onde o cliente combina edredons, lençóis e fronhas visualizando a composição instantaneamente. A home utiliza vídeos com rolagem fluida e microinterações de seleção rápida de tamanhos e variações.</p>
+      <h2>A Proposta do Novo Tema</h2>
+      <p>Desenvolvi o tema com uma direção visual minimalista, combinando imagens em destaque, respiro entre os elementos e uma organização que facilita a leitura. A intenção foi dar presença à marca e valorizar cada coleção, mantendo a experiência coerente com a proposta da Cozybed.</p>
       <div class="features-grid">
         <div class="feature-card">
-          <h3>Vídeo Hero Imersivo</h3>
-          <p>Vídeo de alta definição integrado ao fluxo de abertura sem comprometer o Core Web Vitals (LCP < 1.2s).</p>
-        </div><div class="feature-card">
-          <h3>Customizador de Composições</h3>
-          <p>Interface interativa que simula a cama arrumada ao trocar as tonalidades dos tecidos.</p>
-        </div><div class="feature-card">
-          <h3>Checkout Otimizado</h3>
-          <p>Fluxo simplificado em poucas etapas, reduzindo fricção e aumentando a taxa de conversão em mobile.</p>
-        </div><div class="feature-card">
-          <h3>Tema Shopify Personalizado</h3>
-          <p>Arquitetura limpa em Liquid, modular, permitindo à equipe de marketing atualizar banners e coleções com facilidade.</p>
+          <h3>Presença Visual</h3>
+          <p>Uma apresentação pensada para chamar atenção e comunicar o universo da marca desde a primeira visita.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Minimalismo com Personalidade</h3>
+          <p>Composição limpa, espaços de respiro e hierarquia visual para destacar o essencial sem perder identidade.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Produtos em Destaque</h3>
+          <p>Imagens, cores e detalhes das roupas de cama como protagonistas da experiência de navegação.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Desenvolvimento para Shopify</h3>
+          <p>Um novo tema desenvolvido para a loja, conectando a direção visual às necessidades do e-commerce.</p>
         </div>
       </div>
     </section>
 
-    <section class="case-section">
-      <h2>Tecnologias & Ferramentas</h2>
-      <div class="tags-list">
-        <span class="tech-tag">Shopify Liquid</span><span class="tech-tag">JavaScript Moderno</span><span class="tech-tag">TailwindCSS</span><span class="tech-tag">HTML5 Video</span><span class="tech-tag">Figma Design System</span>
-      </div>
+    <section class="case-section" aria-labelledby="original-site-title">
+      <h2 id="original-site-title">Antes do Meu Trabalho</h2>
+      <p>É possível ver a versão original do site da Cozybed, antes do meu trabalho, no registro do Wayback Machine de 16 de março de 2026. Ele permite conhecer o ponto de partida e comparar a apresentação anterior com a proposta do novo tema.</p>
+      <a class="btn btn-secondary" href="https://web.archive.org/web/20260316000009/https://cozybedhome.com/" target="_blank" rel="noopener noreferrer">Ver versão original do site ↗</a>
     </section>
 
-    <section class="case-section">
-      <h2>Impacto & Resultados</h2>
-      <p>Aumento significativo no tempo de permanência na página, experiência visual de ponta e facilidade para o cliente montar e comprar o conjunto completo.</p>
-    </section>
 
-    <div class="next-nav">
-      <a href="/" class="back-link">← Ver Todos os Projetos</a>
-      <div class="action-row">
-        <a href="https://github.com/matheuscarvalhofarias/cozybed-home" target="_blank" class="btn btn-secondary">💻 Ver no GitHub</a>
-      </div>
-    </div>
+    <nav class="next-nav" aria-label="Outros projetos">
+      <a href="/" class="all-projects">← Todos os projetos</a>
+    </nav>
   </main>
-
   <footer class="site-footer">
-    <div class="footer-links">
-      <a href="/">Home</a>
-      <a href="/about">Sobre</a>
-      <a href="/doodle-wall">Doodle Wall</a>
-      <a href="https://github.com/matheuscarvalhofarias" target="_blank">GitHub</a>
-      <a href="https://www.linkedin.com/in/matheusfariasdecarvalho/" target="_blank">LinkedIn</a>
-    </div>
-    <p>&copy; 2026 Matheus Farias. Todos os direitos reservados.</p>
+    <p class="footer-title">Vamos conversar?</p>
+    <a href="mailto:matheusffarias.98@gmail.com">Me envie um e-mail ↗</a>
+    <a href="https://www.linkedin.com/in/matheusfariasdecarvalho/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    <p class="copyright">© 2026 Matheus Farias</p>
   </footer>
 </body>
 </html>

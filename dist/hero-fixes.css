@@ -206,3 +206,30 @@ video {
   opacity: 1 !important;
   visibility: visible !important;
 }
+
+/* Project previews fill the rounded media frame, including nested Framer wrappers. */
+a[data-mf-applied] .framer-1cag6zr {
+  overflow: hidden !important;
+  isolation: isolate;
+}
+a[data-mf-applied] .framer-1cag6zr div:has(video) {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  transform: none !important;
+  border-radius: inherit;
+  overflow: hidden !important;
+}
+a[data-mf-applied] .framer-1cag6zr video {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center;
+  border-radius: inherit;
+}
