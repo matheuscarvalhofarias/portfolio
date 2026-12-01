@@ -10,6 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/case-study.css">
+  <link rel="stylesheet" href="/case-story.css">
+  <link rel="stylesheet" href="/project-folders.css">
+  <script defer src="/project-folders.js"></script>
 </head>
 <body style="--accent:#007e91;--accent-soft:#e4f2f2">
   <a href="#case-content" class="skip-link">Pular para o conteúdo</a>
@@ -35,53 +38,54 @@
       <div class="summary-grid"><article class="summary-card"><h3>O desafio</h3><p>Organizar diferentes fontes de dados territoriais em uma interface clara para análise e monitoramento.</p></article><article class="summary-card"><h3>O que fiz</h3><p>Estruturei a experiência de navegação, a interface dos mapas e a apresentação das camadas e filtros.</p></article><article class="summary-card"><h3>A entrega</h3><p>Uma plataforma com visualização 3D, mapas de calor e filtros para explorar informações geográficas.</p></article></div>
     </section>
     <!-- Case Study Sections -->
-    <section class="case-section">
-      <h2>Visão Geral</h2>
-      <p>O Skyviewer é uma solução de alta performance para monitoramento urbano e inteligência geográfica desenvolvida para a HEX360. A plataforma une visualização de globo 3D interativo, transição suave de acesso pós-login, mapas de calor ponderados e análise multicamadas em tempo real em 6 municípios estratégicos.</p>
+    <nav class="cs-toc" aria-label="Seções do case"><a href="#contexto">Contexto</a><a href="#desafio">Desafio</a><a href="#solucao">Decisões de design</a><a href="#resultado">Entrega e avaliação</a></nav>
+    <section class="cs-chapter" id="contexto"><p class="cs-kicker">CONTEXTO</p><h2>Transformar o território em uma interface de análise.</h2><p class="cs-lead">O Skyviewer, da HEX360, reúne navegação geográfica e visualização de ocorrências. A interface articula uma entrada imersiva com um espaço de trabalho centrado no mapa, onde localização, categorias e concentração de eventos podem ser lidas em conjunto.</p>
+      <div class="cs-stats" aria-label="Escopo do projeto"><div><strong>3D</strong><span>navegação e contexto geográfico</span></div><div><strong>3</strong><span>categorias na demonstração de segurança</span></div><div><strong>Mapa + filtros</strong><span>leitura integrada do território</span></div></div><p class="cs-stat-note">Escopo e características do projeto apresentado.</p>
+      <div class="cs-scope"><h3>Minha contribuição</h3><p>Minha atuação apresentada no projeto reúne Product Design e front-end. O foco está na experiência de navegação, na interface dos mapas e na organização de camadas e filtros para a exploração de informações territoriais.</p></div>
+    </section>
+    <section class="cs-chapter" id="desafio"><p class="cs-kicker">O DESAFIO</p><h2>Um mapa cheio de pontos ainda precisa responder a uma pergunta.</h2><p class="cs-lead">Visualizar ocorrências não é suficiente para interpretá-las. Quem explora um território precisa entender onde está, quais categorias estão ativas e o que a representação de cores significa. O desafio de interface é manter esses controles próximos da análise sem esconder o espaço geográfico.</p><div class="cs-tensions"><article><h3>Orientação espacial</h3><p>Preservar a localização e o contexto do território durante a exploração.</p></article><article><h3>Seleção de informações</h3><p>Deixar explícito quais categorias participam da visualização atual.</p></article><article><h3>Interpretação da intensidade</h3><p>Dar à escala de cores uma legenda que torne a concentração compreensível.</p></article></div><div class="cs-principle"><span>PRINCÍPIO DE DESIGN</span><p>O mapa ocupa o centro. Os controles dão significado ao que aparece nele.</p></div></section>
+    <section class="cs-chapter" id="solucao"><p class="cs-kicker">DA INTENÇÃO À INTERFACE</p><h2>As decisões que dão forma à experiência.</h2><p class="cs-lead">Na demonstração, a busca por local ou coordenadas convive com os filtros e a legenda. Essa organização permite relacionar a pergunta geográfica ao conjunto de ocorrências mostrado no mapa.</p><ol class="cs-flow"><li>Localizar a área</li><li>Selecionar categorias</li><li>Interpretar a concentração</li></ol>
+      <figure class="cs-showcase"><a href="/assets/projects/skyviewer.png" target="_blank" rel="noopener noreferrer" aria-label="Ampliar imagem do projeto"><img loading="lazy" src="/assets/projects/skyviewer.png" alt="Skyviewer com mapa de calor, seleção de categorias, legenda de concentração e tela de acesso"></a><figcaption>Composição do Skyviewer com acesso à plataforma e painel de segurança. As ocorrências mostradas nesta demonstração são simuladas.</figcaption></figure>
+      <div class="cs-decisions"><article class="cs-decision"><div><span class="cs-decision-mark" aria-hidden="true">01</span><h3>Mapa como espaço principal</h3></div><div><p>O mapa recebe a maior área disponível. A navegação lateral e os controles ficam nas bordas, enquanto o painel de segurança concentra as opções relacionadas à camada ativa.</p><p class="cs-rationale">A composição mantém a referência espacial presente durante a seleção de informações.</p></div></article><article class="cs-decision"><div><span class="cs-decision-mark" aria-hidden="true">02</span><h3>Categorias explícitas</h3></div><div><p>A imagem de demonstração apresenta focos de dengue, falhas na iluminação pública e alagamentos. As caixas de seleção tornam visível o que está incluído na camada.</p><p class="cs-rationale">Selecionar e desmarcar categorias deixa a composição da visualização legível para quem a utiliza.</p></div></article><article class="cs-decision"><div><span class="cs-decision-mark" aria-hidden="true">03</span><h3>Legenda junto dos filtros</h3></div><div><p>A escala de menor a maior concentração aparece no mesmo painel das categorias, acompanhada da quantidade de ocorrências selecionadas.</p><p class="cs-rationale">O indicador resume o recorte exibido. Ele representa dados da demonstração, não uma métrica de impacto do projeto.</p></div></article></div>
+      <div class="cs-tools"><h3>Ferramentas e disciplinas</h3><ul><li>Mapbox GL JS</li><li>Three.js</li><li>WebGL</li><li>JavaScript</li><li>CSS</li></ul></div>
+    </section>
+    <section class="cs-chapter" id="resultado"><p class="cs-kicker">ENTREGA</p><h2>Localização, seleção e leitura no mesmo espaço de trabalho.</h2><p class="cs-lead">O material apresenta uma experiência que conecta entrada, mapa e controles de análise. A entrega visível é a organização dessas funções em uma interface geoespacial. O efeito sobre tempo de análise e desempenho deve ser avaliado com tarefas e medições comparáveis.</p>
+      <ul class="cs-deliverables"><li>Interface geoespacial com visualização 3D</li><li>Painel de categorias e legenda</li><li>Navegação entre acesso e espaço de análise</li></ul>
+      <section class="cs-scenario" aria-labelledby="scenario-title"><span class="cs-scenario-label">CENÁRIO ILUSTRATIVO · DADOS FICTÍCIOS</span><h3 id="scenario-title">O impacto que uma avaliação poderia investigar.</h3><p class="cs-scenario-intro">Simulação criada para exemplificar a leitura dos indicadores. Os valores abaixo não foram medidos neste projeto e não representam resultados alcançados.</p><div class="cs-scenario-grid"><article><strong>−30%</strong><h4>tempo para localizar uma área</h4><p>100 s → 70 s</p></article><article><strong>+15 p.p.</strong><h4>acerto na leitura das camadas</h4><p>65% → 80%</p></article><article><strong>−25%</strong><h4>tempo para configurar um recorte</h4><p>40 s → 30 s</p></article></div><p class="cs-scenario-foot">Comparação hipotética entre uma situação inicial e uma alternativa. Tempos em segundos; p.p. significa pontos percentuais.</p></section>
+      <div class="cs-measure"><div class="cs-measure-heading"><span class="cs-status">AVALIAÇÃO PROPOSTA</span><h3>Como medir o impacto desta experiência.</h3><p>Indicadores para uma próxima avaliação; não representam resultados já medidos.</p></div><div class="cs-measures"><article><h3>Tempo para encontrar uma área</h3><p>Cronometrar uma tarefa de localização, do início da busca à confirmação da área correta.</p></article><article><h3>Compreensão das camadas</h3><p>Verificar se a pessoa identifica as categorias ativas e interpreta corretamente a escala de concentração.</p></article><article><h3>Resposta da interface</h3><p>Medir o tempo de carregamento e a resposta dos filtros no mesmo dispositivo e conjunto de dados.</p></article></div></div>
+      <div class="cs-reflection"><p class="cs-kicker">CONCLUSÃO</p><h3>Do mapa à leitura do território.</h3><p>O trabalho conecta navegação geográfica, seleção de categorias e interpretação de ocorrências. A contribuição de design está em manter o território como referência, com controles e legendas próximos da análise. Interface e front-end se encontram nessa organização do espaço de trabalho.</p><a class="cs-contact" href="mailto:matheusffarias.98@gmail.com">Vamos conversar sobre Skyviewer?</a></div>
     </section>
 
-    <section class="case-section">
-      <h2>O Desafio</h2>
-      <p>Operadores de sistemas geoespaciais frequentemente lidam com sobrecarga cognitiva causada pelo excesso de dados brutos e mapas lentos. O desafio central foi estruturar um fluxo sem travamentos, com renderização de modelos 3D (GLB), relevo natural por padrão e filtros analíticos cruzados (horários, cidades e naturezas de ocorrências).</p>
-    </section>
-
-    <section class="case-section">
-      <h2>A Solução & Arquitetura</h2>
-      <p>Criamos um design system enxuto com paleta escura tática (#081218) para a tela de login com globo terrestre e um workspace claro e legível (#f8fafc) no mapa de análise. A arquitetura de camadas permite alternar entre mapa de calor contínuo e grade de concentração de ~1 km com total precisão espacial.</p>
-      <div class="features-grid">
-        <div class="feature-card">
-          <h3>Multicamadas Territoriais</h3>
-          <p>Integração visual de focos de dengue, chamados de iluminação pública, inventário de corpos d'água e ocorrências de segurança pública (PM-SP).</p>
-        </div><div class="feature-card">
-          <h3>Relevo & Terreno 3D</h3>
-          <p>Renderização de relevo com elevação topográfica e modelos tridimensionais com suporte a Three.js e GLTF Loader.</p>
-        </div><div class="feature-card">
-          <h3>Filtros Analíticos Temporais</h3>
-          <p>Segmentação instantânea por turno diurno/noturno, janelas de 7 a 180 dias e distribuição dinâmica por município.</p>
-        </div><div class="feature-card">
-          <h3>Módulo de Segurança & Câmeras</h3>
-          <p>Painel de monitoramento com filtros específicos de eventos e localização de ativos urbanos.</p>
+    <section class="project-folders" aria-labelledby="explore-title">
+      <div class="pf-heading"><div><p class="pf-eyebrow">CONTINUE EXPLORANDO</p><h2 id="explore-title">Outros projetos, novas perspectivas.</h2></div><p>Abra uma pasta para conhecer o próximo projeto.</p></div>
+      <div class="pf-grid"><div class="pf-folder" style="--folder-accent:#a35b42">
+          <button type="button" class="pf-trigger" aria-expanded="false" aria-controls="folder-cozybed">
+            <span class="pf-back" aria-hidden="true"><video src="/assets/projects/cozybed.mp4#t=0.3" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video></span>
+            <span class="pf-paper" aria-hidden="true"></span>
+            <span class="pf-glass"><span class="pf-tab">PROJETO</span><span class="pf-title">Cozybed</span><span class="pf-category">E-commerce &amp; experiência 3D</span><span class="pf-toggle" aria-hidden="true">+</span></span>
+            <span class="pf-sr">Abrir ou fechar a pasta de Cozybed</span>
+          </button>
+          <a class="pf-project" inert id="folder-cozybed" href="/cozybed"><span class="pf-link-label">Ver projeto</span><strong>Cozybed</strong></a>
         </div>
-      </div>
+<div class="pf-folder" style="--folder-accent:#39724e">
+          <button type="button" class="pf-trigger" aria-expanded="false" aria-controls="folder-vertice-agro">
+            <span class="pf-back" aria-hidden="true"><img src="/assets/projects/vertice-agro.png" alt="" loading="lazy" width="480" height="300"></span>
+            <span class="pf-paper" aria-hidden="true"></span>
+            <span class="pf-glass"><span class="pf-tab">PROJETO</span><span class="pf-title">Vértice Agro</span><span class="pf-category">Tecnologia para o campo</span><span class="pf-toggle" aria-hidden="true">+</span></span>
+            <span class="pf-sr">Abrir ou fechar a pasta de Vértice Agro</span>
+          </button>
+          <a class="pf-project" inert id="folder-vertice-agro" href="/vertice-agro"><span class="pf-link-label">Ver projeto</span><strong>Vértice Agro</strong></a>
+        </div>
+<div class="pf-folder" style="--folder-accent:#994459">
+          <button type="button" class="pf-trigger" aria-expanded="false" aria-controls="folder-skynet">
+            <span class="pf-back" aria-hidden="true"><img src="/assets/projects/skynet.png" alt="" loading="lazy" width="480" height="300"></span>
+            <span class="pf-paper" aria-hidden="true"></span>
+            <span class="pf-glass"><span class="pf-tab">PROJETO</span><span class="pf-title">Skynet Tech</span><span class="pf-category">Segurança &amp; operações</span><span class="pf-toggle" aria-hidden="true">+</span></span>
+            <span class="pf-sr">Abrir ou fechar a pasta de Skynet Tech</span>
+          </button>
+          <a class="pf-project" inert id="folder-skynet" href="/skynet"><span class="pf-link-label">Ver projeto</span><strong>Skynet Tech</strong></a>
+        </div></div>
     </section>
-
-    <section class="case-section">
-      <h2>Tecnologias & Ferramentas</h2>
-      <div class="tags-list">
-        <span class="tech-tag">Mapbox GL JS</span><span class="tech-tag">Three.js</span><span class="tech-tag">WebGL</span><span class="tech-tag">Vanilla JS</span><span class="tech-tag">Node.js</span><span class="tech-tag">CSS3 Modern</span>
-      </div>
-    </section>
-
-    <section class="case-section">
-      <h2>Impacto & Resultados</h2>
-      <p>100% de cobertura nos testes automatizados, tempo de inicialização do mapa reduzido com pré-aquecimento de tiles e uma experiência imersiva pronta para demonstrações de alto impacto.</p>
-    </section>
-
-
-    <nav class="next-nav" aria-label="Outros projetos">
-      <a href="/" class="all-projects">← Todos os projetos</a>
-      <a href="http://localhost:8765" target="_blank" rel="noopener noreferrer" class="btn">Abrir demonstração do Skyviewer ↗</a>
-    </nav>
   </main>
   <footer class="site-footer">
     <p class="footer-title">Vamos conversar?</p>

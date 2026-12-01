@@ -10,6 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/case-study.css">
+  <link rel="stylesheet" href="/case-story.css">
+  <link rel="stylesheet" href="/project-folders.css">
+  <script defer src="/project-folders.js"></script>
 </head>
 <body style="--accent:#6551a5;--accent-soft:#eeebf8">
   <a href="#case-content" class="skip-link">Pular para o conteúdo</a>
@@ -32,55 +35,57 @@
     </section>
     <section class="case-summary" aria-labelledby="summary-title">
       <h2 class="section-label" id="summary-title">O projeto em resumo</h2>
-      <div class="summary-grid"><article class="summary-card"><h3>O desafio</h3><p>Dar prioridade aos eventos relevantes em um painel com grande volume de informações de rede.</p></article><article class="summary-card"><h3>O que fiz</h3><p>Estruturei o sistema visual com tema escuro, painéis modulares e diferenciação dos níveis de alerta.</p></article><article class="summary-card"><h3>A entrega</h3><p>Uma interface de operações que reúne telemetria, incidentes e indicadores em uma hierarquia visual consistente.</p></article></div>
+      <div class="summary-grid"><article class="summary-card"><h3>O desafio</h3><p>Dar prioridade aos eventos relevantes em um painel com grande volume de informações de rede.</p></article><article class="summary-card"><h3>O que fiz</h3><p>Estruturei o sistema visual com tema escuro, painéis modulares e diferenciação dos níveis de alerta.</p></article><article class="summary-card"><h3>A entrega</h3><p>Uma proposta visual que organiza status, gráficos e dados em uma composição modular para operações.</p></article></div>
     </section>
     <!-- Case Study Sections -->
-    <section class="case-section">
-      <h2>Visão Geral</h2>
-      <p>O Skynet é um dashboard tático projetado para centros de operações de segurança (SOC) e monitoramento de tráfego de rede crítico. A interface lida com milhares de eventos por minuto sem causar cansaço visual aos operadores.</p>
+    <nav class="cs-toc" aria-label="Seções do case"><a href="#contexto">Contexto</a><a href="#desafio">Desafio</a><a href="#solucao">Decisões de design</a><a href="#resultado">Entrega e avaliação</a></nav>
+    <section class="cs-chapter" id="contexto"><p class="cs-kicker">CONTEXTO</p><h2>Criar hierarquia em uma interface de alta densidade.</h2><p class="cs-lead">O Skynet Tech explora uma linguagem visual para dashboards de operações e segurança. A composição apresentada combina status, mapa de rede, séries temporais e fluxos de dados em um ambiente escuro com acentos luminosos.</p>
+      <div class="cs-stats" aria-label="Escopo do projeto"><div><strong>UI</strong><span>foco em hierarquia visual</span></div><div><strong>3</strong><span>níveis de leitura: status, contexto e detalhe</span></div><div><strong>Tema escuro</strong><span>linguagem de operações</span></div></div><p class="cs-stat-note">Escopo e características do projeto apresentado.</p>
+      <div class="cs-scope"><h3>Minha contribuição</h3><p>Minha atuação apresentada no projeto está em UI Design e sistema visual. Este case discute a organização da composição e a linguagem de interface. O material visual, por si só, não demonstra capacidade de processamento, integração com uma rede real ou resultados de operação.</p></div>
+    </section>
+    <section class="cs-chapter" id="desafio"><p class="cs-kicker">O DESAFIO</p><h2>Densidade de informação exige prioridades visíveis.</h2><p class="cs-lead">Em uma composição com muitos painéis, mapas, gráficos e tabelas disputam a atenção. O desafio visual é diferenciar a leitura rápida do estado geral da consulta mais detalhada. A estética precisa sustentar essa hierarquia para que cada bloco tenha uma função reconhecível.</p><div class="cs-tensions"><article><h3>Prioridade</h3><p>Separar o estado geral dos elementos que pedem uma leitura mais aprofundada.</p></article><article><h3>Ritmo de leitura</h3><p>Organizar módulos diferentes sem dar o mesmo peso visual a tudo.</p></article><article><h3>Uso de cor</h3><p>Distinguir a identidade da interface dos sinais que indicam atenção ou severidade.</p></article></div><div class="cs-principle"><span>PRINCÍPIO DE DESIGN</span><p>A primeira leitura mostra o estado. As próximas acrescentam contexto e detalhe.</p></div></section>
+    <section class="cs-chapter" id="solucao"><p class="cs-kicker">DA INTENÇÃO À INTERFACE</p><h2>As decisões que dão forma à experiência.</h2><p class="cs-lead">Esse percurso é uma leitura da composição visual apresentada: indicadores resumidos no topo, mapa como referência central e blocos de maior densidade para dados e eventos.</p><ol class="cs-flow"><li>Consultar o status</li><li>Ler o contexto</li><li>Examinar o detalhe</li></ol>
+      <figure class="cs-showcase"><a href="/assets/projects/skynet.png" target="_blank" rel="noopener noreferrer" aria-label="Ampliar imagem do projeto"><img loading="lazy" src="/assets/projects/skynet.png" alt="Composição visual Skynet em tema escuro, com status, mapa de rede, gráficos e blocos de dados"></a><figcaption>Imagem de apresentação visual do Skynet. Os números e gráficos compõem a representação do dashboard; não são evidências de desempenho ou resultados medidos.</figcaption></figure>
+      <div class="cs-decisions"><article class="cs-decision"><div><span class="cs-decision-mark" aria-hidden="true">01</span><h3>Organização por módulos</h3></div><div><p>Bordas, alinhamentos e agrupamentos separam blocos de status, mapa e dados. Essa estrutura permite reconhecer regiões da interface antes de ler cada informação.</p><p class="cs-rationale">A consistência entre módulos é a base da proposta de sistema visual.</p></div></article><article class="cs-decision"><div><span class="cs-decision-mark" aria-hidden="true">02</span><h3>Contraste em um ambiente escuro</h3></div><div><p>A composição usa superfícies escuras e acentos em ciano, com sinais quentes em áreas de alerta. O contraste cria diferentes pontos de atenção.</p><p class="cs-rationale">Acessibilidade deve ser verificada na interface final, com medidas de contraste e sinais que não dependam apenas da cor.</p></div></article><article class="cs-decision"><div><span class="cs-decision-mark" aria-hidden="true">03</span><h3>Diferentes escalas de informação</h3></div><div><p>Indicadores resumidos, gráficos e tabelas convivem em uma mesma composição. A diferença de tamanho e posição ajuda a estabelecer uma ordem de leitura.</p><p class="cs-rationale">A validação futura deve verificar se essa ordem corresponde à prioridade real das tarefas de operação.</p></div></article></div>
+      <div class="cs-tools"><h3>Ferramentas e disciplinas</h3><ul><li>UI Design</li><li>Hierarquia visual</li><li>Visualização de dados</li><li>Sistema de componentes</li></ul></div>
+    </section>
+    <section class="cs-chapter" id="resultado"><p class="cs-kicker">ENTREGA</p><h2>Uma direção visual para organizar informação densa.</h2><p class="cs-lead">O resultado apresentado é a linguagem de uma interface de operações: módulos, tipografia de dados, contraste e hierarquia. A próxima etapa de avaliação exige telas funcionais e tarefas definidas para verificar legibilidade, identificação de alertas e compreensão do conteúdo.</p>
+      <ul class="cs-deliverables"><li>Direção visual para dashboard de operações</li><li>Hierarquia entre status, contexto e detalhe</li><li>Composição modular em tema escuro</li></ul>
+      <section class="cs-scenario" aria-labelledby="scenario-title"><span class="cs-scenario-label">CENÁRIO ILUSTRATIVO · DADOS FICTÍCIOS</span><h3 id="scenario-title">O impacto que uma avaliação poderia investigar.</h3><p class="cs-scenario-intro">Simulação criada para exemplificar a leitura dos indicadores. Os valores abaixo não foram medidos neste projeto e não representam resultados alcançados.</p><div class="cs-scenario-grid"><article><strong>−25%</strong><h4>tempo para localizar um alerta prioritário</h4><p>20 s → 15 s</p></article><article><strong>+15 p.p.</strong><h4>acerto na identificação de severidade</h4><p>65% → 80%</p></article><article><strong>−30%</strong><h4>tempo para encontrar um indicador</h4><p>30 s → 21 s</p></article></div><p class="cs-scenario-foot">Comparação hipotética entre uma situação inicial e uma alternativa. Tempos em segundos; p.p. significa pontos percentuais.</p></section>
+      <div class="cs-measure"><div class="cs-measure-heading"><span class="cs-status">AVALIAÇÃO PROPOSTA</span><h3>Como medir o impacto desta experiência.</h3><p>Indicadores para uma próxima avaliação; não representam resultados já medidos.</p></div><div class="cs-measures"><article><h3>Identificação de prioridade</h3><p>Verificar se a pessoa localiza o evento de maior prioridade em uma tarefa com critérios definidos.</p></article><article><h3>Precisão de leitura</h3><p>Observar erros ao interpretar valores, tendências e estados nos diferentes módulos.</p></article><article><h3>Acessibilidade visual</h3><p>Medir contraste e testar identificação de estados com texto e símbolos, além da cor.</p></article></div></div>
+      <div class="cs-reflection"><p class="cs-kicker">CONCLUSÃO</p><h3>Uma linguagem visual para informação complexa.</h3><p>O trabalho organiza status, contexto e detalhe em uma composição modular. Contraste, tipografia e agrupamento estabelecem as prioridades de leitura e dão consistência ao dashboard. Essa hierarquia é o centro da contribuição de UI Design apresentada no projeto.</p><a class="cs-contact" href="mailto:matheusffarias.98@gmail.com">Vamos conversar sobre Skynet Tech?</a></div>
     </section>
 
-    <section class="case-section">
-      <h2>O Desafio</h2>
-      <p>Dashboards de cibersegurança sofrem frequentemente com ruído visual e desorganização hierárquica. O operador precisa discernir anomalias críticas em frações de segundo entre fluxos contínuos de logs.</p>
-    </section>
-
-    <section class="case-section">
-      <h2>A Solução & Arquitetura</h2>
-      <p>Construímos um design system de estética cyberpunk funcional: fundo escuro absoluto, fontes monoespaçadas para dados numéricos, acentos de alerta em ciano e carmim e densidade de informação ajustável conforme o nível de atenção.</p>
-      <div class="features-grid">
-        <div class="feature-card">
-          <h3>Grid Tático Modular</h3>
-          <p>Painéis redimensionáveis e destacados por prioridade de incidente.</p>
-        </div><div class="feature-card">
-          <h3>Visualização de Telemetria</h3>
-          <p>Gráficos de largura de banda, pacotes descartados e anomalias de conexão em tempo real.</p>
-        </div><div class="feature-card">
-          <h3>Alertas Hierárquicos</h3>
-          <p>Classificação por severidade com diferenciação de cor acessível e padrão de contraste WCAG AAA.</p>
-        </div><div class="feature-card">
-          <h3>Componentização Escalável</h3>
-          <p>Mais de 120 componentes desenhados no Figma com suporte a variações de estado e temas.</p>
+    <section class="project-folders" aria-labelledby="explore-title">
+      <div class="pf-heading"><div><p class="pf-eyebrow">CONTINUE EXPLORANDO</p><h2 id="explore-title">Outros projetos, novas perspectivas.</h2></div><p>Abra uma pasta para conhecer o próximo projeto.</p></div>
+      <div class="pf-grid"><div class="pf-folder" style="--folder-accent:#007e91">
+          <button type="button" class="pf-trigger" aria-expanded="false" aria-controls="folder-skyviewer">
+            <span class="pf-back" aria-hidden="true"><img src="/assets/projects/skyviewer.png" alt="" loading="lazy" width="480" height="300"></span>
+            <span class="pf-paper" aria-hidden="true"></span>
+            <span class="pf-glass"><span class="pf-tab">PROJETO</span><span class="pf-title">Skyviewer</span><span class="pf-category">Inteligência territorial</span><span class="pf-toggle" aria-hidden="true">+</span></span>
+            <span class="pf-sr">Abrir ou fechar a pasta de Skyviewer</span>
+          </button>
+          <a class="pf-project" inert id="folder-skyviewer" href="/skyviewer"><span class="pf-link-label">Ver projeto</span><strong>Skyviewer</strong></a>
         </div>
-      </div>
+<div class="pf-folder" style="--folder-accent:#a35b42">
+          <button type="button" class="pf-trigger" aria-expanded="false" aria-controls="folder-cozybed">
+            <span class="pf-back" aria-hidden="true"><video src="/assets/projects/cozybed.mp4#t=0.3" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video></span>
+            <span class="pf-paper" aria-hidden="true"></span>
+            <span class="pf-glass"><span class="pf-tab">PROJETO</span><span class="pf-title">Cozybed</span><span class="pf-category">E-commerce &amp; experiência 3D</span><span class="pf-toggle" aria-hidden="true">+</span></span>
+            <span class="pf-sr">Abrir ou fechar a pasta de Cozybed</span>
+          </button>
+          <a class="pf-project" inert id="folder-cozybed" href="/cozybed"><span class="pf-link-label">Ver projeto</span><strong>Cozybed</strong></a>
+        </div>
+<div class="pf-folder" style="--folder-accent:#39724e">
+          <button type="button" class="pf-trigger" aria-expanded="false" aria-controls="folder-vertice-agro">
+            <span class="pf-back" aria-hidden="true"><img src="/assets/projects/vertice-agro.png" alt="" loading="lazy" width="480" height="300"></span>
+            <span class="pf-paper" aria-hidden="true"></span>
+            <span class="pf-glass"><span class="pf-tab">PROJETO</span><span class="pf-title">Vértice Agro</span><span class="pf-category">Tecnologia para o campo</span><span class="pf-toggle" aria-hidden="true">+</span></span>
+            <span class="pf-sr">Abrir ou fechar a pasta de Vértice Agro</span>
+          </button>
+          <a class="pf-project" inert id="folder-vertice-agro" href="/vertice-agro"><span class="pf-link-label">Ver projeto</span><strong>Vértice Agro</strong></a>
+        </div></div>
     </section>
-
-    <section class="case-section">
-      <h2>Tecnologias & Ferramentas</h2>
-      <div class="tags-list">
-        <span class="tech-tag">Figma Design System</span><span class="tech-tag">CSS Grid & Flexbox</span><span class="tech-tag">Data Visualization</span><span class="tech-tag">Telemetry UI</span><span class="tech-tag">Dark High-Contrast Theme</span>
-      </div>
-    </section>
-
-    <section class="case-section">
-      <h2>Impacto & Resultados</h2>
-      <p>Reconhecido pelo design limpo e moderno, servindo como padrão visual de operações da empresa.</p>
-    </section>
-
-
-    <nav class="next-nav" aria-label="Outros projetos">
-      <a href="/" class="all-projects">← Todos os projetos</a>
-    </nav>
   </main>
   <footer class="site-footer">
     <p class="footer-title">Vamos conversar?</p>

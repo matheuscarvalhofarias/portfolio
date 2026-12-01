@@ -10,6 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/case-study.css">
+  <link rel="stylesheet" href="/case-story.css">
+  <link rel="stylesheet" href="/project-folders.css">
+  <script defer src="/project-folders.js"></script>
 </head>
 <body style="--accent:#397651;--accent-soft:#e9f2e8">
   <a href="#case-content" class="skip-link">Pular para o conteúdo</a>
@@ -32,55 +35,57 @@
     </section>
     <section class="case-summary" aria-labelledby="summary-title">
       <h2 class="section-label" id="summary-title">O projeto em resumo</h2>
-      <div class="summary-grid"><article class="summary-card"><h3>O desafio</h3><p>Reunir dados de lavouras, clima e propostas de crédito em uma experiência compreensível.</p></article><article class="summary-card"><h3>O que fiz</h3><p>Organizei a interface analítica, a leitura dos indicadores e o fluxo visual de acompanhamento de propostas.</p></article><article class="summary-card"><h3>A entrega</h3><p>Uma proposta de plataforma que conecta mapas, risco climático e etapas da análise de crédito rural.</p></article></div>
+      <div class="summary-grid"><article class="summary-card"><h3>O desafio</h3><p>Conectar a leitura territorial à visão de propriedades, contatos e carteira rural.</p></article><article class="summary-card"><h3>O que fiz</h3><p>Organizei a hierarquia do dashboard, seus indicadores e os acessos aos registros.</p></article><article class="summary-card"><h3>A entrega</h3><p>Uma interface de demonstração com mapa, indicadores e navegação entre áreas da plataforma.</p></article></div>
     </section>
     <!-- Case Study Sections -->
-    <section class="case-section">
-      <h2>Visão Geral</h2>
-      <p>O Vértice Agro é um sistema voltado para analistas de crédito rural, produtores e cooperativas. Ele centraliza a avaliação de lavouras por meio de sensoriamento remoto, histórico pluviométrico e modelagem de risco para liberação de financiamento agrícola.</p>
+    <nav class="cs-toc" aria-label="Seções do case"><a href="#contexto">Contexto</a><a href="#desafio">Desafio</a><a href="#solucao">Decisões de design</a><a href="#resultado">Entrega e avaliação</a></nav>
+    <section class="cs-chapter" id="contexto"><p class="cs-kicker">CONTEXTO</p><h2>Dar contexto territorial à leitura de uma carteira rural.</h2><p class="cs-lead">O Vértice Agro apresenta uma proposta de interface para acompanhar propriedades, contatos, contratos e monitoramento. O painel reúne o território e os indicadores da carteira para conectar uma visão geral às informações de cada registro.</p>
+      <div class="cs-stats" aria-label="Escopo do projeto"><div><strong>4</strong><span>áreas na navegação principal</span></div><div><strong>5</strong><span>indicadores ao lado do mapa</span></div><div><strong>POC</strong><span>demonstração com dados fictícios</span></div></div><p class="cs-stat-note">Escopo e características do projeto apresentado.</p>
+      <div class="cs-scope"><h3>Minha contribuição</h3><p>Minha atuação apresentada no case é de Product Design para uma plataforma analítica. A interface de demonstração permite discutir arquitetura de informação, hierarquia de indicadores e a relação entre visão territorial e acompanhamento da carteira.</p></div>
+    </section>
+    <section class="cs-chapter" id="desafio"><p class="cs-kicker">O DESAFIO</p><h2>Relacionar o panorama da carteira aos detalhes de cada propriedade.</h2><p class="cs-lead">Uma análise rural envolve informações de naturezas diferentes. O território responde onde; os indicadores resumem o conjunto; os registros permitem aprofundar a consulta. A proposta organiza essas escalas na mesma tela, evitando que a visão geral se torne apenas uma coleção de números desconectados.</p><div class="cs-tensions"><article><h3>Visão territorial</h3><p>Relacionar filtros de estado e cidade ao mapa e à área acompanhada.</p></article><article><h3>Leitura da carteira</h3><p>Separar volume de propriedades, contatos, propostas e alertas sem misturar seus significados.</p></article><article><h3>Acesso ao detalhe</h3><p>Oferecer caminhos claros para os registros recentes e os respectivos dossiês.</p></article></div><div class="cs-principle"><span>PRINCÍPIO DE DESIGN</span><p>Começar pelo panorama e permitir o aprofundamento no registro.</p></div></section>
+    <section class="cs-chapter" id="solucao"><p class="cs-kicker">DA INTENÇÃO À INTERFACE</p><h2>As decisões que dão forma à experiência.</h2><p class="cs-lead">A navegação da demonstração contém Início, Contatos, Contratos e Monitoramento. Na tela inicial, mapa, indicadores e registros recentes oferecem pontos de entrada para diferentes tipos de consulta.</p><ol class="cs-flow"><li>Ler o panorama</li><li>Escolher o recorte</li><li>Consultar o dossiê</li></ol>
+      <figure class="cs-showcase"><a href="/assets/projects/vertice-agro.png" target="_blank" rel="noopener noreferrer" aria-label="Ampliar imagem do projeto"><img loading="lazy" src="/assets/projects/vertice-agro.png" alt="Dashboard Vértice Agro com mapa, cinco indicadores, contatos recentes e gráficos de região e uso do solo"></a><figcaption>Tela de demonstração do Vértice Agro. Valores financeiros, áreas, propriedades e contatos exibidos são dados fictícios da POC, não resultados comerciais.</figcaption></figure>
+      <div class="cs-decisions"><article class="cs-decision"><div><span class="cs-decision-mark" aria-hidden="true">01</span><h3>Território e resumo próximos</h3></div><div><p>O mapa aparece junto de área total, propriedades, contatos, propostas em análise e alertas pendentes. A proximidade organiza o panorama em torno de um contexto territorial.</p><p class="cs-rationale">Os cinco indicadores têm funções diferentes: dimensionar a carteira e indicar itens que podem exigir acompanhamento.</p></div></article><article class="cs-decision"><div><span class="cs-decision-mark" aria-hidden="true">02</span><h3>Resumo separado de registros recentes</h3></div><div><p>As listas de últimos contatos e propriedades ficam em uma coluna própria. Cada registro traz informações resumidas e um caminho para consulta.</p><p class="cs-rationale">A hierarquia distingue a leitura agregada da busca por uma entidade específica.</p></div></article><article class="cs-decision"><div><span class="cs-decision-mark" aria-hidden="true">03</span><h3>Visualizações para perguntas diferentes</h3></div><div><p>O gráfico de regiões compara área por estado, enquanto a composição de uso do solo apresenta a distribuição por categoria. As formas visuais correspondem a perguntas distintas.</p><p class="cs-rationale">O objetivo é tornar a comparação explícita, sem exigir que o visitante interprete todos os indicadores da mesma maneira.</p></div></article></div>
+      <div class="cs-tools"><h3>Ferramentas e disciplinas</h3><ul><li>Product Design</li><li>Dashboard</li><li>Visualização de dados</li><li>Arquitetura de informação</li></ul></div>
+    </section>
+    <section class="cs-chapter" id="resultado"><p class="cs-kicker">ENTREGA</p><h2>Um painel que aproxima território, carteira e registros.</h2><p class="cs-lead">A entrega apresentada é uma proposta visual de acompanhamento, com áreas de navegação, indicadores e acessos ao detalhe. A tela permite examinar a hierarquia de informação; ela não comprova redução do tempo de aprovação de crédito nem volume financeiro efetivamente operado.</p>
+      <ul class="cs-deliverables"><li>Painel com contexto territorial</li><li>Organização de contatos, contratos e monitoramento</li><li>Visões agregadas e acessos a registros</li></ul>
+      <section class="cs-scenario" aria-labelledby="scenario-title"><span class="cs-scenario-label">CENÁRIO ILUSTRATIVO · DADOS FICTÍCIOS</span><h3 id="scenario-title">O impacto que uma avaliação poderia investigar.</h3><p class="cs-scenario-intro">Simulação criada para exemplificar a leitura dos indicadores. Os valores abaixo não foram medidos neste projeto e não representam resultados alcançados.</p><div class="cs-scenario-grid"><article><strong>−35%</strong><h4>tempo para encontrar uma propriedade</h4><p>100 s → 65 s</p></article><article><strong>+15 p.p.</strong><h4>sucesso ao chegar ao dossiê</h4><p>70% → 85%</p></article><article><strong>−25%</strong><h4>tempo para interpretar o panorama</h4><p>80 s → 60 s</p></article></div><p class="cs-scenario-foot">Comparação hipotética entre uma situação inicial e uma alternativa. Tempos em segundos; p.p. significa pontos percentuais.</p></section>
+      <div class="cs-measure"><div class="cs-measure-heading"><span class="cs-status">AVALIAÇÃO PROPOSTA</span><h3>Como medir o impacto desta experiência.</h3><p>Indicadores para uma próxima avaliação; não representam resultados já medidos.</p></div><div class="cs-measures"><article><h3>Localização de informações</h3><p>Tempo para encontrar uma propriedade e identificar seus dados principais em uma tarefa definida.</p></article><article><h3>Compreensão dos indicadores</h3><p>Percentual de participantes que distinguem propostas em análise, alertas e dados agregados.</p></article><article><h3>Continuidade da consulta</h3><p>Sucesso ao sair da visão geral e chegar ao dossiê desejado, sem ajuda do moderador.</p></article></div></div>
+      <div class="cs-reflection"><p class="cs-kicker">CONCLUSÃO</p><h3>Do panorama da carteira ao detalhe da propriedade.</h3><p>A organização do painel aproxima mapa, indicadores e registros. O trabalho de design define o que aparece primeiro e como aprofundar a consulta, conectando a leitura geral da carteira aos contatos, contratos e propriedades que compõem a operação.</p><a class="cs-contact" href="mailto:matheusffarias.98@gmail.com">Vamos conversar sobre Vértice Agro?</a></div>
     </section>
 
-    <section class="case-section">
-      <h2>O Desafio</h2>
-      <p>A análise de crédito no agronegócio depende de dezenas de certidões, dados meteorológicos e perícias manuais. O objetivo era condensar dados complexos de satélite e índices NDVI em um dashboard claro onde qualquer operador pudesse tomar decisões em segundos.</p>
-    </section>
-
-    <section class="case-section">
-      <h2>A Solução & Arquitetura</h2>
-      <p>Elaboramos uma esteira visual de aprovação de crédito com score climático em destaque, mapa de talhões com índices de vegetação e relatórios automáticos em PDF para conformidade com normas do Banco Central.</p>
-      <div class="features-grid">
-        <div class="feature-card">
-          <h3>Mapeamento de Talhões</h3>
-          <p>Delimitação automática de polígonos de plantio e monitoramento por satélite.</p>
-        </div><div class="feature-card">
-          <h3>Score de Risco Climático</h3>
-          <p>Algoritmo que cruza previsão climática, histórico de seca e janela ideal de colheita.</p>
-        </div><div class="feature-card">
-          <h3>Esteira de Crédito Integrada</h3>
-          <p>Visão kanban do status de propostas, de pré-análise até a emissão da CPR (Cédula de Produto Rural).</p>
-        </div><div class="feature-card">
-          <h3>Dashboard de Alta Performance</h3>
-          <p>Carregamento instantâneo via Cloudflare Workers e cache inteligente de tiles de mapa.</p>
+    <section class="project-folders" aria-labelledby="explore-title">
+      <div class="pf-heading"><div><p class="pf-eyebrow">CONTINUE EXPLORANDO</p><h2 id="explore-title">Outros projetos, novas perspectivas.</h2></div><p>Abra uma pasta para conhecer o próximo projeto.</p></div>
+      <div class="pf-grid"><div class="pf-folder" style="--folder-accent:#007e91">
+          <button type="button" class="pf-trigger" aria-expanded="false" aria-controls="folder-skyviewer">
+            <span class="pf-back" aria-hidden="true"><img src="/assets/projects/skyviewer.png" alt="" loading="lazy" width="480" height="300"></span>
+            <span class="pf-paper" aria-hidden="true"></span>
+            <span class="pf-glass"><span class="pf-tab">PROJETO</span><span class="pf-title">Skyviewer</span><span class="pf-category">Inteligência territorial</span><span class="pf-toggle" aria-hidden="true">+</span></span>
+            <span class="pf-sr">Abrir ou fechar a pasta de Skyviewer</span>
+          </button>
+          <a class="pf-project" inert id="folder-skyviewer" href="/skyviewer"><span class="pf-link-label">Ver projeto</span><strong>Skyviewer</strong></a>
         </div>
-      </div>
+<div class="pf-folder" style="--folder-accent:#a35b42">
+          <button type="button" class="pf-trigger" aria-expanded="false" aria-controls="folder-cozybed">
+            <span class="pf-back" aria-hidden="true"><video src="/assets/projects/cozybed.mp4#t=0.3" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video></span>
+            <span class="pf-paper" aria-hidden="true"></span>
+            <span class="pf-glass"><span class="pf-tab">PROJETO</span><span class="pf-title">Cozybed</span><span class="pf-category">E-commerce &amp; experiência 3D</span><span class="pf-toggle" aria-hidden="true">+</span></span>
+            <span class="pf-sr">Abrir ou fechar a pasta de Cozybed</span>
+          </button>
+          <a class="pf-project" inert id="folder-cozybed" href="/cozybed"><span class="pf-link-label">Ver projeto</span><strong>Cozybed</strong></a>
+        </div>
+<div class="pf-folder" style="--folder-accent:#994459">
+          <button type="button" class="pf-trigger" aria-expanded="false" aria-controls="folder-skynet">
+            <span class="pf-back" aria-hidden="true"><img src="/assets/projects/skynet.png" alt="" loading="lazy" width="480" height="300"></span>
+            <span class="pf-paper" aria-hidden="true"></span>
+            <span class="pf-glass"><span class="pf-tab">PROJETO</span><span class="pf-title">Skynet Tech</span><span class="pf-category">Segurança &amp; operações</span><span class="pf-toggle" aria-hidden="true">+</span></span>
+            <span class="pf-sr">Abrir ou fechar a pasta de Skynet Tech</span>
+          </button>
+          <a class="pf-project" inert id="folder-skynet" href="/skynet"><span class="pf-link-label">Ver projeto</span><strong>Skynet Tech</strong></a>
+        </div></div>
     </section>
-
-    <section class="case-section">
-      <h2>Tecnologias & Ferramentas</h2>
-      <div class="tags-list">
-        <span class="tech-tag">React</span><span class="tech-tag">TypeScript</span><span class="tech-tag">Mapbox Satellite</span><span class="tech-tag">Drizzle ORM</span><span class="tech-tag">Cloudflare Workers</span><span class="tech-tag">TailwindCSS</span>
-      </div>
-    </section>
-
-    <section class="case-section">
-      <h2>Impacto & Resultados</h2>
-      <p>Redução do tempo de avaliação de risco de dias para poucos minutos e validação prática com produtores rurais e agentes de crédito.</p>
-    </section>
-
-
-    <nav class="next-nav" aria-label="Outros projetos">
-      <a href="/" class="all-projects">← Todos os projetos</a>
-    </nav>
   </main>
   <footer class="site-footer">
     <p class="footer-title">Vamos conversar?</p>
