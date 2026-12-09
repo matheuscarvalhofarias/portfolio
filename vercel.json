@@ -1,0 +1,50 @@
+{
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/skyviewer",
+      "destination": "/skyviewer.html"
+    },
+    {
+      "source": "/cozybed",
+      "destination": "/cozybed.html"
+    },
+    {
+      "source": "/vertice-agro",
+      "destination": "/vertice-agro.html"
+    },
+    {
+      "source": "/skynet",
+      "destination": "/skynet.html"
+    },
+    {
+      "source": "/cvent-pass",
+      "destination": "/skyviewer.html"
+    },
+    {
+      "source": "/stardog",
+      "destination": "/cozybed.html"
+    },
+    {
+      "source": "/snoozefest",
+      "destination": "/vertice-agro.html"
+    },
+    {
+      "source": "/dishcovery",
+      "destination": "/skynet.html"
+    },
+    {
+      "source": "/letterboxd-redesign",
+      "destination": "/letterboxd-redesign.html"
+    },
+    {
+      "source": "/playground",
+      "destination": "/playground.html"
+    }
+  ]
+}
