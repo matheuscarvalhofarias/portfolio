@@ -333,3 +333,14 @@ a[href*="doodle-wall"],
     mask-image: none;
   }
 }
+
+/* Mobile: break the FigJam topbar board name ("quadro do Matheus") into two
+   lines so the Contato and Currículo buttons fit on narrow screens. */
+@media (max-width: 480px) {
+  [data-figjam-menu] button[aria-expanded] > span:nth-child(2) {
+    white-space: normal !important;
+    max-width: 64px;
+    line-height: 1.3 !important;
+    text-align: left;
+  }
+}
