@@ -12,15 +12,15 @@
   const INSTANT_ANSWERS = new Map([
     [
       'qual foi sua experiencia na hex360',
-      'Na HEX360 (jan/2025 a set/2026), atuei como Desenvolvedor Front-End. Fui o desenvolvedor principal do Skynet e criei o Skyfield (agronegócio) e o SmartEye, plataforma de monitoramento por câmeras adotada pela Polícia Militar de São Paulo, trabalhando com Vue 3, TypeScript, MapLibre, Deck.gl e Figma.'
+      'Na HEX360 (jan/2025 a set/2026), atuei como Desenvolvedor Front-End. Desenvolvi o Skyfield (agronegócio) e o SmartEye, plataforma de monitoramento por câmeras adotada pela Polícia Militar de São Paulo, junto com a equipe de desenvolvimento, e fiz manutenção do Skynet, produto principal da HEX360, prototipando novas telas para o front-end, trabalhando com Vue 3, TypeScript, MapLibre, Deck.gl e Figma.'
     ],
     [
       'quais tecnologias e ferramentas voce domina',
-      'No front-end trabalho com Vue 3, TypeScript, JavaScript, HTML, CSS, MapLibre e Deck.gl. Também sou especialista em WordPress, WooCommerce, PHP (plugins customizados), SEO técnico e performance web — já levei um site a 100/100 nas 4 categorias do Lighthouse — além de Figma e Design Systems.'
+      'No front-end trabalho com Vue 3, TypeScript, JavaScript, HTML, CSS, MapLibre e Deck.gl. Também sou especialista em WordPress, WooCommerce, PHP (plugins customizados), SEO técnico e performance web, além de Figma e Design Systems.'
     ],
     [
       'voce esta disponivel para vagas agora',
-      'Sim! Estou disponível para novas oportunidades presenciais ou híbridas em Brasília (DF) e também remotas. Pode falar comigo direto pelo https://web.whatsapp.com/send?phone=556196488260 , pelo e-mail matheusffarias.98@gmail.com ou no linkedin.com/in/matheusfariasdecarvalho.'
+      'Sim! Estou disponível para novas oportunidades presenciais ou híbridas em Brasília (DF) e também remotas. Pode falar comigo direto pelo https://web.whatsapp.com/send?phone=5561996488260 , pelo e-mail matheusffarias.98@gmail.com ou no linkedin.com/in/matheusfariasdecarvalho.'
     ]
   ]);
 

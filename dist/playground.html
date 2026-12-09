@@ -657,6 +657,22 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" media="(prefers-color-scheme: light)">
 <link rel="icon" type="image/svg+xml" href="/favicon-dark.svg" media="(prefers-color-scheme: dark)">
+<style>
+/* Mobile: hide the Contact button in the FigJam topbar and keep the board
+   name ("matheus's board" / "quadro do Matheus") on a single line. Same
+   rule as the home (hero-fixes.css); these pages don't load that sheet. */
+@media (max-width: 480px) {
+  [data-figjam-contact-menu] {
+    display: none !important;
+  }
+  [data-figjam-menu] button[aria-expanded] > span:nth-child(2) {
+    white-space: nowrap !important;
+    max-width: none;
+    line-height: 1 !important;
+    text-align: left;
+  }
+}
+</style>
 </head>
 
 <body>

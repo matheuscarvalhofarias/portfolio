@@ -83,7 +83,7 @@
           </button>
           <div class="mf-topbar-dropdown" role="menu">
             <a href="mailto:matheusffarias.98@gmail.com" role="menuitem">E-mail ↗</a>
-            <a href="https://web.whatsapp.com/send?phone=556196488260" target="_blank" rel="noopener noreferrer" role="menuitem">WhatsApp ↗</a>
+            <a href="https://web.whatsapp.com/send?phone=5561996488260" target="_blank" rel="noopener noreferrer" role="menuitem">WhatsApp ↗</a>
             <a href="https://www.linkedin.com/in/matheusfariasdecarvalho/" target="_blank" rel="noopener noreferrer" role="menuitem">LinkedIn ↗</a>
           </div>
         </div>
