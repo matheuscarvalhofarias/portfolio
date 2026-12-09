@@ -334,13 +334,17 @@ a[href*="doodle-wall"],
   }
 }
 
-/* Mobile: break the FigJam topbar board name ("quadro do Matheus") into two
-   lines so the Contato and Currículo buttons fit on narrow screens. */
+/* Mobile: hide the Contact button in the FigJam topbar and keep the board
+   name ("matheus's board" / "quadro do Matheus") on a single line. The
+   Resume ("Currículo") link stays visible. */
 @media (max-width: 480px) {
+  [data-figjam-contact-menu] {
+    display: none !important;
+  }
   [data-figjam-menu] button[aria-expanded] > span:nth-child(2) {
-    white-space: normal !important;
-    max-width: 64px;
-    line-height: 1.3 !important;
+    white-space: nowrap !important;
+    max-width: none;
+    line-height: 1 !important;
     text-align: left;
   }
 }
