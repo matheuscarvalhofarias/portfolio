@@ -4,7 +4,8 @@
       match: ['cvent-pass', 'cvent', 'Reducing Cognitive Load', 'skyviewer'],
       href: '/skyviewer',
       badge: 'Geoint & Inteligência 3D',
-      badgeBg: '#e7702b',
+      badgeBg: '#006ae1',
+      highlightBg: 'rgba(0, 106, 225, 0.15)',
       title: 'Skyviewer · Monitoramento Territorial',
       highlight: 'com Mapbox 3D e Análise Espacial',
       role: 'Product Designer & Front-End @ HEX360',
@@ -15,7 +16,8 @@
       match: ['stardog', 'Who are you', 'cozybed'],
       href: '/cozybed',
       badge: 'E-commerce & Brand Experience',
-      badgeBg: '#0080a5',
+      badgeBg: '#e05a1b',
+      highlightBg: 'rgba(224, 90, 27, 0.15)',
       title: 'Cozybed · Loja Virtual Imersiva',
       highlight: 'e Customizador 3D de Roupa de Cama',
       role: 'UI/UX Designer & Web Developer @ Cozybed',
@@ -26,7 +28,8 @@
       match: ['snoozefest', 'Sleeping Habits', 'vertice-agro'],
       href: '/vertice-agro',
       badge: 'AgTech & Finanças Rurais',
-      badgeBg: '#2d7a4d',
+      badgeBg: '#0d8a4e',
+      highlightBg: 'rgba(13, 138, 78, 0.15)',
       title: 'Vértice Agro · Crédito Rural',
       highlight: 'e Análise de Risco Climático',
       role: 'Product Designer @ Vértice Agro',
@@ -37,7 +40,8 @@
       match: ['dishcovery', 'Meal Kits', 'skynet'],
       href: '/skynet',
       badge: 'Cybersecurity & Operations UI',
-      badgeBg: '#b72d4d',
+      badgeBg: '#4c23d8',
+      highlightBg: 'rgba(76, 35, 216, 0.15)',
       title: 'Skynet Tech · Dashboard Cibersegurança',
       highlight: 'para Monitoramento de Alta Densidade',
       role: 'UI Designer & Component System @ Skynet',
@@ -62,37 +66,53 @@
   }, true);
 
   function applyProject(card, p) {
-    if (card.dataset.mfApplied === p.href) return;
     card.dataset.mfApplied = p.href;
-    card.setAttribute('href', p.href);
-
-    // Update Badge
-    const badge = card.querySelector('.framer-1wfgy2p h6, .framer-1vpehe2 h6, .framer-dd6atx h6');
-    if (badge) badge.textContent = p.badge;
-    const badgeBox = card.querySelector('.framer-1wfgy2p');
-    if (badgeBox && p.badgeBg) badgeBox.style.backgroundColor = p.badgeBg;
-
-    // Update Title H2
-    const h2 = card.querySelector('h2');
-    if (h2) {
-      h2.innerHTML = `${p.title}<br class="framer-text"><mark class="framer-text" style="--framer-text-background-color:rgba(231,112,43,0.15)"><span class="framer-text" style="color:${p.badgeBg || '#e7702b'}">${p.highlight}</span></mark>`;
+    if (card.getAttribute('href') !== p.href) {
+      card.setAttribute('href', p.href);
     }
 
-    // Update Subtitles H6
+    // Leave the badge chip (.framer-1wfgy2p / .framer-1vpehe2) to Framer Motion's
+    // native idle/hover variant animation so hover expansion stays smooth.
+    const badge = card.querySelector('.framer-1wfgy2p h6, .framer-1vpehe2 h6, .framer-dd6atx h6');
+
+    // Update Title H2 with matching highlight text color and background tint
+    const h2 = card.querySelector('h2');
+    if (h2) {
+      const h2Container = h2.closest('[data-framer-component-type="RichTextContainer"]');
+      if (h2Container && h2Container.style.getPropertyValue('--extracted-dpk8ag') !== p.badgeBg) {
+        h2Container.style.setProperty('--extracted-dpk8ag', p.badgeBg);
+      }
+      if (h2.dataset.mfTitle !== p.href) {
+        h2.innerHTML = `${p.title}<br class="framer-text"><mark class="framer-text" style="--framer-text-background-color:${p.highlightBg};background-color:${p.highlightBg} !important"><span class="framer-text" style="--framer-text-color:${p.badgeBg};color:${p.badgeBg} !important">${p.highlight}</span></mark>`;
+        h2.dataset.mfTitle = p.href;
+      }
+    }
+
+    // Update Role & Note H6 (match role color to the project's exact color)
     const h6s = card.querySelectorAll('h6');
     h6s.forEach(h6 => {
+      if ((badge && h6 === badge) || h6.closest('.framer-dd6atx, .framer-1wfgy2p, .framer-1vpehe2')) return;
       const text = h6.textContent.trim();
       if (text.includes('@') || text.includes('Designer') || text.includes('Intern') || text.includes('Researcher') || text.includes('Developer')) {
-        h6.textContent = p.role;
-      } else if (text.startsWith('・') || text.includes('Delivered') || text.includes('Handed') || text.includes('Project') || text.includes('Entregue') || text.includes('Tema')) {
-        h6.textContent = p.note;
+        if (text !== p.role) h6.textContent = p.role;
+        if (h6.style.getPropertyValue('--framer-text-color') !== p.badgeBg) {
+          h6.style.setProperty('--framer-text-color', p.badgeBg);
+          h6.style.setProperty('color', p.badgeBg, 'important');
+        }
+        const roleContainer = h6.closest('[data-framer-component-type="RichTextContainer"]');
+        if (roleContainer && roleContainer.style.getPropertyValue('--extracted-1w1cjl5') !== p.badgeBg) {
+          roleContainer.style.setProperty('--extracted-1w1cjl5', p.badgeBg);
+          roleContainer.style.setProperty('--framer-text-color', p.badgeBg);
+        }
+      } else if (text.startsWith('・') || text.includes('Delivered') || text.includes('Handed') || text.includes('Project') || text.includes('Entregue') || text.includes('Tema') || text.includes('Plataforma') || text.includes('Design System')) {
+        if (text !== p.note) h6.textContent = p.note;
       }
     });
 
     // Ensure Video plays smoothly
     const vid = card.querySelector('video');
     if (vid) {
-      vid.removeAttribute('preload');
+      if (vid.hasAttribute('preload')) vid.removeAttribute('preload');
       vid.autoplay = true;
       vid.loop = true;
       vid.muted = true;
@@ -100,7 +120,9 @@
       if (vid.src && !vid.src.includes(p.video)) {
         vid.src = p.video;
       }
-      vid.play().catch(() => {});
+      if (vid.paused) {
+        vid.play().catch(() => {});
+      }
     }
   }
 
@@ -127,4 +149,11 @@
   observer.observe(document.body || document.documentElement, { childList: true, subtree: true });
   window.addEventListener('load', updateCards);
   setInterval(updateCards, 500);
+
+  if (!document.querySelector('script[src="/ai-assistant.js"]')) {
+    const aiScript = document.createElement('script');
+    aiScript.src = '/ai-assistant.js';
+    aiScript.defer = true;
+    document.head.appendChild(aiScript);
+  }
 })();

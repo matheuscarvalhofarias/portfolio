@@ -233,3 +233,103 @@ a[data-mf-applied] .framer-1cag6zr video {
   object-position: center;
   border-radius: inherit;
 }
+
+/* Replace the legacy Framer home footer with the unified "Vamos conversar?" footer. */
+.framer-ev1diu-container,
+a[href*="doodle-wall"],
+.framer-1hg1a5y-container,
+.ssr-variant:has(> .framer-1hg1a5y-container),
+.framer-bWTqy {
+  display: none !important;
+}
+
+.mf-home-footer {
+  position: relative;
+  overflow: clip;
+  text-align: center;
+  padding: 4.5rem 1.5rem 3rem;
+  background: #f6f8fa;
+  border-top: 1px solid #dce2e9;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  color: #14171c;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mf-home-footer > * {
+  position: relative;
+  z-index: 1;
+}
+
+.mf-home-footer::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: clamp(12.5rem, 23vw, 19.5rem);
+  aspect-ratio: 1024 / 758;
+  background: url("/assets/rengoku-desk.png") bottom right / contain no-repeat;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5.5%, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 5.5%, #000 100%);
+  pointer-events: none;
+}
+
+.mf-footer-title {
+  margin: 0 0 1.25rem;
+  color: #14171c;
+  font-size: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+}
+
+.mf-home-footer > a {
+  display: inline-block;
+  margin-inline: 0.875rem;
+  color: #3b424d;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-underline-offset: 0.28em;
+  text-decoration-thickness: 1.5px;
+  transition: color 0.18s ease;
+}
+
+.mf-home-footer > a:hover {
+  color: #e7702b;
+}
+
+.mf-home-footer > a:focus-visible {
+  outline: 3px solid #e7702b;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.mf-footer-copy {
+  margin: 2.5rem 0 0;
+  color: #525b68;
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 860px) {
+  .mf-home-footer {
+    padding-bottom: 14rem;
+  }
+
+  .mf-home-footer::after {
+    width: 17.5rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .mf-home-footer {
+    padding-bottom: calc(74vw + 2.25rem);
+  }
+
+  .mf-home-footer::after {
+    left: 0;
+    right: 0;
+    width: 100%;
+    background: url("/assets/rengoku-desk.png") bottom center / 100% auto no-repeat;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}

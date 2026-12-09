@@ -20,7 +20,7 @@
       const link = event.target.closest?.('a');
       if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
       const url = new URL(link.href, location.href);
-      if (url.origin !== location.origin || !/^\/(cozybed|skyviewer|vertice-agro|skynet)\/?$/.test(url.pathname)) return;
+      if (url.origin !== location.origin || !/^\/(cozybed|skyviewer|vertice-agro|skynet|about|playground)\/?$/.test(url.pathname)) return;
       write(departureKey, { path: url.pathname, from: location.href, at: Date.now() });
     }, true);
     window.addEventListener('pageshow', event => {
@@ -48,4 +48,94 @@
       history.back();
     }
   });
+
+  // Mount the shared "quadro do Matheus" FigJam topbar on standalone project case pages
+  // so it sits right above the Voltar button, matching all other internal pages.
+  function mountCaseTopbar() {
+    if (!document.querySelector('.case-navigation') || document.querySelector('.mf-topbar')) return;
+    const bar = document.createElement('div');
+    bar.className = 'mf-topbar';
+    bar.innerHTML = `
+      <div class="mf-topbar-menu" data-figjam-menu="true">
+        <div class="mf-topbar-pill">
+          <button type="button" class="mf-board-trigger" aria-expanded="false" aria-haspopup="true">
+            <span class="mf-board-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>quadro do Matheus</span>
+            <span class="mf-board-chevron" aria-hidden="true">
+              <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2.5 4L5.5 7L8.5 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </button>
+          <div class="mf-topbar-divider" aria-hidden="true"></div>
+          <span class="mf-board-pages">3 pages</span>
+        </div>
+        <div class="mf-topbar-dropdown" role="menu">
+          <a href="/" role="menuitem">projetos</a>
+          <a href="/about" role="menuitem">sobre</a>
+          <a href="/playground" role="menuitem">habilidades</a>
+        </div>
+      </div>
+      <div class="mf-topbar-right">
+        <div class="mf-topbar-avatar" aria-hidden="true">M</div>
+        <div class="mf-contact-wrap" data-figjam-contact-menu="true">
+          <button type="button" class="mf-topbar-btn" aria-expanded="false" aria-haspopup="true">
+            Contato
+            <svg width="9" height="9" viewBox="0 0 11 11" fill="none" aria-hidden="true"><path d="M2.5 4L5.5 7L8.5 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="mf-topbar-dropdown" role="menu">
+            <a href="mailto:matheusffarias.98@gmail.com" role="menuitem">E-mail ↗</a>
+            <a href="https://web.whatsapp.com/send?phone=556196488260" target="_blank" rel="noopener noreferrer" role="menuitem">WhatsApp ↗</a>
+            <a href="https://www.linkedin.com/in/matheusfariasdecarvalho/" target="_blank" rel="noopener noreferrer" role="menuitem">LinkedIn ↗</a>
+          </div>
+        </div>
+        <a class="mf-topbar-btn mf-topbar-resume" href="/curriculo-matheus-farias.pdf" target="_blank" rel="noopener noreferrer">Currículo</a>
+      </div>
+    `;
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    const boardWrap = bar.querySelector('.mf-topbar-menu');
+    const boardBtn = bar.querySelector('.mf-board-trigger');
+    const contactWrap = bar.querySelector('.mf-contact-wrap');
+    const contactBtn = contactWrap.querySelector('button');
+
+    function setMenu(wrap, btn, open) {
+      wrap.toggleAttribute('data-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    }
+
+    boardBtn.addEventListener('click', () => {
+      const next = !boardWrap.hasAttribute('data-open');
+      setMenu(boardWrap, boardBtn, next);
+      setMenu(contactWrap, contactBtn, false);
+    });
+
+    contactBtn.addEventListener('click', () => {
+      const next = !contactWrap.hasAttribute('data-open');
+      setMenu(contactWrap, contactBtn, next);
+      setMenu(boardWrap, boardBtn, false);
+    });
+
+    document.addEventListener('mousedown', event => {
+      if (!boardWrap.contains(event.target)) setMenu(boardWrap, boardBtn, false);
+      if (!contactWrap.contains(event.target)) setMenu(contactWrap, contactBtn, false);
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      setMenu(boardWrap, boardBtn, false);
+      setMenu(contactWrap, contactBtn, false);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountCaseTopbar);
+  } else {
+    mountCaseTopbar();
+  }
+
+  if (!document.querySelector('script[src="/ai-assistant.js"]')) {
+    const aiScript = document.createElement('script');
+    aiScript.src = '/ai-assistant.js';
+    aiScript.defer = true;
+    document.head.appendChild(aiScript);
+  }
 })();
