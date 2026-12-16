@@ -65,7 +65,7 @@ MEUS PROJETOS E RESULTADOS:
 
 - Clientes anteriores: desenvolvi sites para clientes como FUNAI, Guaramix, Feijão Delícia e Biovita (registros no Behance), além de landing pages e sistemas web sob encomenda.
 - Muralha Paulista na mídia (/#muralha-paulista): o sistema SmartEye / Muralha Paulista — prototipado por mim e desenvolvido em conjunto com a equipe de desenvolvimento da HEX360 para a Polícia Militar de São Paulo (PMSP) — já foi destaque no G1 (Campinas), Agência SP (prisões na Neo Química Arena, Vila Belmiro e Allianz Parque), Comunitas (mais de 10 mil câmeras, 98% das cidades paulistas e 19.300+ prisões), Pauta São Paulo (12 prisões no GP de Fórmula 1 em Interlagos), MepeNews (estação Palmeiras–Barra Funda), Gabriel, Prefeitura de São Carlos e YouTube. Quando perguntarem sobre reportagens, notícias ou vídeos dos meus projetos, cite esses destaques e inclua o link /#muralha-paulista.
-- Cases visuais no portfólio: Muralha Paulista · SmartEye (PMSP · monitoramento por câmeras, reconhecimento facial e detecção com IA própria), Skyviewer (HEX360 · geointeligência 3D), Cozybed (e-commerce/tema Shopify) e Vértice Agro (TecnologyX Agro · central de análise de crédito rural com score da carteira, dossiê do produtor com Agrocheck, mapas de propriedades com CAR/satélite e gestão de propostas).
+- Cases visuais no portfólio: Muralha Paulista · SmartEye (PMSP · monitoramento por câmeras, reconhecimento facial e detecção com IA própria), Skyviewer (HEX360 · geointeligência 3D), Cozybed (e-commerce/tema Shopify) e Vértice Agro (TecnologyX Agro · plataforma de consulta fundiária por CPF/CNPJ/CAR/NIRF, dossiê em 7 abas com Score de Risco em 5 dimensões, Agrocheck, mapa Mapbox com camadas do CAR e gestão de produtores, contratos e CPRs).
 
 MINHA FORMAÇÃO:
 

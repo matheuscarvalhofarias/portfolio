@@ -47,11 +47,12 @@
       badgeBg: '#0086b3',
       highlightBg: 'rgba(0, 134, 179, 0.14)',
       title: 'Vértice Agro · Crédito Rural',
-      highlight: 'Score, Dossiê do Produtor e Mapas de CAR',
+      highlight: 'Consulta Fundiária, Agrocheck e Mapas CAR',
       role: 'Product Designer & Front-End @ Vértice Agro',
-      note: '・Dashboard, Dossiê, CAR & Propostas',
+      note: '・Dossiê, Mapbox CAR, Contatos & CPRs',
       video: null,
-      poster: '/assets/projects/vertice-agro.webp'
+      poster: '/assets/projects/vertice-agro.webp',
+      posterPos: 'center center'
     }
   ];
 
