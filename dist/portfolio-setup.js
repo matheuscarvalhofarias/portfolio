@@ -44,15 +44,15 @@
       slot: 'dishcovery',
       href: '/vertice-agro',
       badge: 'AgTech & Crédito Rural',
-      badgeBg: '#0086b3',
-      highlightBg: 'rgba(0, 134, 179, 0.14)',
+      badgeBg: '#0d8a4e',
+      highlightBg: 'rgba(13, 138, 78, 0.15)',
       title: 'Vértice Agro · Crédito Rural',
       highlight: 'Consulta Fundiária, Agrocheck e Mapas CAR',
       role: 'Product Designer & Front-End @ Vértice Agro',
       note: '・Dossiê, Mapbox CAR, Contatos & CPRs',
       video: null,
-      poster: '/assets/projects/vertice-agro-v2-home.webp',
-      posterPos: 'center center'
+      poster: '/assets/projects/vertice-agro-v3-home.webp',
+      posterPos: 'center top'
     }
   ];
 
