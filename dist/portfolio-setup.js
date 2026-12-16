@@ -51,7 +51,7 @@
       role: 'Product Designer & Front-End @ Vértice Agro',
       note: '・Dossiê, Mapbox CAR, Contatos & CPRs',
       video: null,
-      poster: '/assets/projects/vertice-agro-v4-home.webp',
+      poster: '/assets/projects/vertice-agro-v5-home.webp',
       posterPos: 'center top'
     }
   ];
