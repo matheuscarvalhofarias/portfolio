@@ -20,7 +20,7 @@
       const link = event.target.closest?.('a');
       if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
       const url = new URL(link.href, location.href);
-      if (url.origin !== location.origin || !/^\/(smarteye|muralha-paulista|cozybed|skyviewer|vertice-agro|about|playground)\/?$/.test(url.pathname)) return;
+      if (url.origin !== location.origin || !/^\/(smarteye|muralha-paulista|cozybed|skyviewer|vertice-agro|about|playground|habilidades)\/?$/.test(url.pathname)) return;
       write(departureKey, { path: url.pathname, from: location.href, at: Date.now() });
     }, true);
     window.addEventListener('pageshow', event => {
@@ -35,7 +35,7 @@
     history.replaceState({ ...history.state, portfolioHomePrevious: true }, '');
   }
   // Bypass Framer SPA router on pages like /playground when navigating to standalone HTML pages.
-  const standaloneRouteRe = /^\/(about|smarteye|muralha-paulista|skyviewer|cozybed|vertice-agro)\/?$/;
+  const standaloneRouteRe = /^\/(about|smarteye|muralha-paulista|skyviewer|cozybed|vertice-agro|playground|habilidades)\/?$/;
   window.addEventListener('click', event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target instanceof Element ? event.target.closest('a') : null;

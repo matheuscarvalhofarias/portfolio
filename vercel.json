@@ -47,24 +47,8 @@
       "destination": "/vertice-agro.html"
     },
     {
-      "source": "/cvent-pass",
-      "destination": "/smarteye.html"
-    },
-    {
-      "source": "/stardog",
-      "destination": "/skyviewer.html"
-    },
-    {
-      "source": "/snoozefest",
-      "destination": "/cozybed.html"
-    },
-    {
-      "source": "/dishcovery",
-      "destination": "/vertice-agro.html"
-    },
-    {
-      "source": "/letterboxd-redesign",
-      "destination": "/letterboxd-redesign.html"
+      "source": "/habilidades",
+      "destination": "/playground.html"
     },
     {
       "source": "/playground",
