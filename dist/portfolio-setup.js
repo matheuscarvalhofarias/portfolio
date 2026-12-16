@@ -10,8 +10,9 @@
       highlight: 'Videomonitoramento Tático e Reconhecimento Facial',
       role: 'Desenvolvedor Front-End @ HEX360',
       note: '・Em operação na PMSP',
-      video: '/assets/projects/muralha-paulista.mp4',
-      poster: '/assets/projects/muralha-paulista.jpg'
+      video: null,
+      poster: '/assets/projects/smarteye-cover.webp',
+      posterPos: 'center center'
     },
     {
       slot: 'stardog',
@@ -186,7 +187,7 @@
         vid.loop = false;
         vid.preload = 'none';
         vid.style.objectFit = 'cover';
-        vid.style.objectPosition = 'top center';
+        vid.style.objectPosition = p.posterPos || 'top center';
         if (vid.hasAttribute('src')) {
           vid.pause();
           vid.removeAttribute('src');
