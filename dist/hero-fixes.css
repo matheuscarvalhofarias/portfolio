@@ -827,3 +827,12 @@ a[href*="doodle-wall"],
     transition: none;
   }
 }
+
+/* Hide leftover template 5th card (receipt / Purchase Management App) */
+.framer-2k7n5h:has([data-framer-name="receipt"]),
+.framer-15044q4-container:has([data-framer-name="receipt"]),
+a[data-framer-name="receipt"],
+[data-framer-name="receipt"] {
+  display: none !important;
+}
+

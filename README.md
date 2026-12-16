@@ -7,7 +7,7 @@ Portfólio pessoal de **Matheus Farias** — Product Designer & Desenvolvedor Fr
 - **SmartEye · Muralha Paulista (PMSP)** — Videomonitoramento tático e reconhecimento facial desenvolvidos na HEX360 (`/smarteye`)
 - **Skyviewer** — Plataforma de geointeligência 3D e monitoramento territorial (`/skyviewer`)
 - **Cozybed** — E-commerce e customizador 3D em tema Shopify customizado (`/cozybed`)
-- **Vértice Agro** — Plataforma analítica de crédito rural e risco climático (`/vertice-agro`)
+- **Vértice Agro** — Central de análise de crédito rural com score da carteira, dossiê do produtor (Agrocheck), mapas com CAR/satélite e propostas (`/vertice-agro`)
 
 ## Estrutura
 

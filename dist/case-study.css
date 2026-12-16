@@ -535,13 +535,19 @@ main {
   text-decoration: underline;
 }
 
-.media-card video {
+.media-card video,
+.media-card > img {
   display: block;
   inline-size: 100%;
   block-size: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+  object-position: top center;
   background: var(--surface-2);
+}
+
+.media-card > img {
+  aspect-ratio: auto;
 }
 
 .media-card iframe {

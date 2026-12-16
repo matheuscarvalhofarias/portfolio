@@ -42,15 +42,15 @@
     {
       slot: 'dishcovery',
       href: '/vertice-agro',
-      badge: 'AgTech & Finanças Rurais',
-      badgeBg: '#0d8a4e',
-      highlightBg: 'rgba(13, 138, 78, 0.15)',
+      badge: 'AgTech & Crédito Rural',
+      badgeBg: '#0086b3',
+      highlightBg: 'rgba(0, 134, 179, 0.14)',
       title: 'Vértice Agro · Crédito Rural',
-      highlight: 'e Análise de Risco Climático',
-      role: 'Product Designer @ Vértice Agro',
-      note: '・Plataforma Analítica Web',
-      video: '/assets/projects/vertice-agro.mp4',
-      poster: '/assets/projects/vertice-agro.png'
+      highlight: 'Score, Dossiê do Produtor e Mapas de CAR',
+      role: 'Product Designer & Front-End @ Vértice Agro',
+      note: '・Dashboard, Dossiê, CAR & Propostas',
+      video: null,
+      poster: '/assets/projects/vertice-agro.webp'
     }
   ];
 
@@ -110,6 +110,13 @@
     }
 
     const badge = card.querySelector('.framer-1wfgy2p h6, .framer-1vpehe2 h6, .framer-dd6atx h6');
+    if (badge) {
+      if (badge.textContent.trim() !== p.badge) badge.textContent = p.badge;
+      const badgePill = badge.closest('.framer-1wfgy2p, .framer-1vpehe2');
+      if (badgePill && badgePill.style.getPropertyValue('background-color') !== p.badgeBg) {
+        badgePill.style.setProperty('background-color', p.badgeBg, 'important');
+      }
+    }
 
     const h2 = card.querySelector('h2');
     if (h2) {
@@ -138,31 +145,56 @@
           roleContainer.style.setProperty('--extracted-1w1cjl5', p.badgeBg);
           roleContainer.style.setProperty('--framer-text-color', p.badgeBg);
         }
-      } else if (text.startsWith('・') || text.includes('Delivered') || text.includes('Handed') || text.includes('Project') || text.includes('Entregue') || text.includes('Tema') || text.includes('Plataforma') || text.includes('Design System') || text.includes('operação') || text.includes('Demo')) {
+      } else if (text.startsWith('・') || text.includes('Delivered') || text.includes('Handed') || text.includes('Project') || text.includes('Entregue') || text.includes('Tema') || text.includes('Plataforma') || text.includes('Design System') || text.includes('operação') || text.includes('Demo') || text.includes('Dashboard')) {
         if (text !== p.note) h6.textContent = p.note;
+        if (h6.style.getPropertyValue('--framer-text-color') !== p.badgeBg) {
+          h6.style.setProperty('--framer-text-color', p.badgeBg);
+          h6.style.setProperty('color', p.badgeBg, 'important');
+        }
+        const noteContainer = h6.closest('[data-framer-component-type="RichTextContainer"]');
+        if (noteContainer && noteContainer.style.getPropertyValue('--extracted-1w1cjl5') !== p.badgeBg) {
+          noteContainer.style.setProperty('--extracted-1w1cjl5', p.badgeBg);
+          noteContainer.style.setProperty('--framer-text-color', p.badgeBg);
+        }
       }
     });
 
     const vid = card.querySelector('video');
     if (vid) {
-      vid.autoplay = true;
-      vid.loop = true;
-      vid.muted = true;
-      vid.playsInline = true;
-      vid.preload = 'metadata';
-      if (p.poster && vid.poster !== location.origin + p.poster) {
-        vid.poster = p.poster;
-      }
-      vid.dataset.mfSrc = p.video;
-      if (videoObserver) {
-        if (!observedVideos.has(vid)) {
-          observedVideos.add(vid);
-          videoObserver.observe(vid);
+      if (p.video) {
+        vid.autoplay = true;
+        vid.loop = true;
+        vid.muted = true;
+        vid.playsInline = true;
+        vid.preload = 'metadata';
+        if (p.poster && vid.poster !== location.origin + p.poster) {
+          vid.poster = p.poster;
         }
-      } else if (!vid.src || !vid.src.includes(p.video)) {
-        vid.src = p.video;
-        vid.load();
-        vid.play().catch(() => {});
+        vid.dataset.mfSrc = p.video;
+        if (videoObserver) {
+          if (!observedVideos.has(vid)) {
+            observedVideos.add(vid);
+            videoObserver.observe(vid);
+          }
+        } else if (!vid.src || !vid.src.includes(p.video)) {
+          vid.src = p.video;
+          vid.load();
+          vid.play().catch(() => {});
+        }
+      } else if (p.poster) {
+        vid.autoplay = false;
+        vid.loop = false;
+        vid.preload = 'none';
+        vid.style.objectFit = 'cover';
+        vid.style.objectPosition = 'top center';
+        if (vid.hasAttribute('src')) {
+          vid.pause();
+          vid.removeAttribute('src');
+          vid.load();
+        }
+        if (vid.poster !== location.origin + p.poster) {
+          vid.poster = p.poster;
+        }
       }
     }
   }
