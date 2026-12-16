@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=VT323&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/case-study.css?v=20261216a">
+  <link rel="stylesheet" href="/case-study.css?v=20261216c">
   <link rel="stylesheet" href="/case-story.css?v=20261209b">
   <link rel="stylesheet" href="/project-folders.css?v=20261209b">
   <script defer src="/project-folders.js?v=20261209b"></script>
@@ -55,18 +55,67 @@
         <div class="browser-bar">
           <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
           <span>SmartEye — prévia protegida</span>
-          <a class="browser-bar-action" href="https://wa.me/5561996488260?text=Ol%C3%A1%20Matheus%2C%20gostaria%20de%20solicitar%20uma%20pr%C3%A9via%20do%20SmartEye." target="_blank" rel="noopener noreferrer">Solicitar prévia ↗</a>
+          <div class="browser-bar-actions">
+            <button type="button" class="browser-bar-toggle" id="se-motion-toggle">Pausar fundo</button>
+            <a class="browser-bar-action" href="https://wa.me/5561996488260?text=Ol%C3%A1%20Matheus%2C%20gostaria%20de%20solicitar%20uma%20pr%C3%A9via%20do%20SmartEye." target="_blank" rel="noopener noreferrer">Solicitar prévia ↗</a>
+          </div>
         </div>
-        <div class="preview-gate">
-          <div class="preview-gate-backdrop" aria-hidden="true">
-            <img
-              src="/assets/projects/smarteye-preview-blur.webp"
-              alt=""
-              width="1440"
-              height="900"
-              loading="eager"
-              decoding="async"
-            >
+        <div class="preview-gate" id="se-preview-gate">
+          <div class="preview-gate-backdrop" aria-hidden="true" inert>
+            <div class="se-wall">
+              <div class="se-topbar">
+                <span class="se-brand-dot"></span>
+                <span class="se-pill se-pill-wide"></span>
+                <span class="se-pill se-pill-live"></span>
+                <span class="se-pill-group">
+                  <span class="se-pill se-pill-active"></span>
+                  <span class="se-pill"></span>
+                  <span class="se-pill"></span>
+                </span>
+                <span class="se-pill se-pill-cta"></span>
+              </div>
+              <div class="se-body">
+                <div class="se-rail">
+                  <span class="se-rail-icon"></span>
+                  <span class="se-rail-icon"></span>
+                  <span class="se-rail-icon se-rail-alert"></span>
+                  <span class="se-rail-icon se-rail-active"></span>
+                </div>
+                <div class="se-grid">
+                  <div class="se-tile">
+                    <video src="/assets/projects/smarteye-cam-1.mp4" autoplay loop muted playsinline preload="metadata" tabindex="-1"></video>
+                    <span class="se-rec"></span>
+                    <span class="se-tag se-tag-blue"></span>
+                  </div>
+                  <div class="se-tile se-tile-alert">
+                    <video src="/assets/projects/smarteye-cam-2.mp4" autoplay loop muted playsinline preload="metadata" tabindex="-1"></video>
+                    <span class="se-rec"></span>
+                    <span class="se-tag se-tag-red"></span>
+                  </div>
+                  <div class="se-tile se-tile-alert">
+                    <video src="/assets/projects/smarteye-cam-3.mp4" autoplay loop muted playsinline preload="metadata" tabindex="-1"></video>
+                    <span class="se-rec"></span>
+                    <span class="se-tag se-tag-red"></span>
+                  </div>
+                  <div class="se-tile">
+                    <video src="/assets/projects/smarteye-cam-4.mp4" autoplay loop muted playsinline preload="metadata" tabindex="-1"></video>
+                    <span class="se-rec"></span>
+                    <span class="se-tag se-tag-red"></span>
+                  </div>
+                  <div class="se-tile">
+                    <video src="/assets/projects/smarteye-cam-1.mp4#t=2.5" autoplay loop muted playsinline preload="metadata" tabindex="-1"></video>
+                    <span class="se-rec"></span>
+                    <span class="se-tag se-tag-blue"></span>
+                  </div>
+                  <div class="se-tile">
+                    <video src="/assets/projects/smarteye-cam-3.mp4#t=2.0" autoplay loop muted playsinline preload="metadata" tabindex="-1"></video>
+                    <span class="se-rec"></span>
+                    <span class="se-tag se-tag-blue"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="se-scanline"></div>
+            </div>
           </div>
           <div class="preview-gate-overlay">
             <div class="preview-gate-card">
@@ -90,6 +139,28 @@
         </div>
         <figcaption>Interface do SmartEye desfocada por confidencialidade operacional. Solicite uma prévia privada pelo WhatsApp para conhecer os fluxos em detalhe.</figcaption>
       </figure>
+      <script>
+        (() => {
+          const gate = document.getElementById('se-preview-gate');
+          const btn = document.getElementById('se-motion-toggle');
+          if (!gate || !btn) return;
+          const videos = [...gate.querySelectorAll('video')];
+          let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          function applyState() {
+            gate.classList.toggle('is-paused', paused);
+            btn.textContent = paused ? 'Reproduzir fundo' : 'Pausar fundo';
+            videos.forEach((v) => {
+              if (paused) v.pause();
+              else v.play().catch(() => {});
+            });
+          }
+          applyState();
+          btn.addEventListener('click', () => {
+            paused = !paused;
+            applyState();
+          });
+        })();
+      </script>
     </section>
 
     <section class="case-summary" aria-labelledby="summary-title">
