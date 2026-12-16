@@ -14,7 +14,7 @@
     finished = true;
     cancelAnimationFrame(rafId);
     loader.classList.add('is-ready');
-    setTimeout(() => loader.remove(), 160);
+    setTimeout(() => loader.remove(), 110);
   }
   function isVisible(element) {
     if (!element || !element.getBoundingClientRect().width) return false;
@@ -32,7 +32,7 @@
     const ready = [...heroes].some(isVisible) && !covered;
     if (ready) {
       visibleSince ||= performance.now();
-      if (performance.now() - visibleSince > 40) return finish();
+      if (performance.now() - visibleSince > 16) return finish();
     } else visibleSince = 0;
     if (performance.now() - started > 9000) {
       loader.querySelector('[role="status"]').textContent = 'Está demorando um pouco mais…';

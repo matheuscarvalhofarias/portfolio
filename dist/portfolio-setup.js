@@ -25,7 +25,7 @@
       role: 'Product Designer & Front-End @ HEX360',
       note: '・Entregue em produção',
       video: '/assets/projects/skyviewer.mp4',
-      poster: '/assets/projects/skyviewer.png'
+      poster: '/assets/projects/skyviewer.webp'
     },
     {
       slot: 'snoozefest',
@@ -59,6 +59,8 @@
   const bySlot = new Map(projects.map((p) => [p.slot, p]));
   const observedVideos = new WeakSet();
 
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   const videoObserver = 'IntersectionObserver' in window
     ? new IntersectionObserver((entries) => {
         for (const entry of entries) {
@@ -67,14 +69,15 @@
             const targetSrc = vid.dataset.mfSrc;
             if (targetSrc && (!vid.src || !vid.src.includes(targetSrc))) {
               vid.src = targetSrc;
+              vid.preload = 'metadata';
               vid.load();
             }
-            if (vid.paused) vid.play().catch(() => {});
+            if (!prefersReducedMotion && vid.paused) vid.play().catch(() => {});
           } else if (!vid.paused) {
             vid.pause();
           }
         }
-      }, { rootMargin: '240px 0px' })
+      }, { rootMargin: '200px 0px' })
     : null;
 
   // Intercept before Framer React handles clicks so standalone HTML routes load directly.
@@ -163,12 +166,15 @@
 
     const vid = card.querySelector('video');
     if (vid) {
+      if (!vid.hasAttribute('width')) vid.setAttribute('width', '640');
+      if (!vid.hasAttribute('height')) vid.setAttribute('height', '400');
+      if (!vid.hasAttribute('loading')) vid.setAttribute('loading', 'lazy');
       if (p.video) {
-        vid.autoplay = true;
+        vid.autoplay = !prefersReducedMotion;
         vid.loop = true;
         vid.muted = true;
         vid.playsInline = true;
-        vid.preload = 'metadata';
+        vid.preload = 'none';
         if (p.poster && vid.poster !== location.origin + p.poster) {
           vid.poster = p.poster;
         }
@@ -180,8 +186,9 @@
           }
         } else if (!vid.src || !vid.src.includes(p.video)) {
           vid.src = p.video;
+          vid.preload = 'metadata';
           vid.load();
-          vid.play().catch(() => {});
+          if (!prefersReducedMotion) vid.play().catch(() => {});
         }
       } else if (p.poster) {
         vid.autoplay = false;
