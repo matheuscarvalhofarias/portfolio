@@ -1,11 +1,23 @@
-# Portfolio — cópia do site público
+# Portfólio — Matheus Farias
 
-Cópia das nove páginas públicas de https://sierrahopkins.com/, realizada em 13/11/2026.
+Portfólio pessoal de **Matheus Farias** — Product Designer & Desenvolvedor Front-End (Vue 3, TypeScript, WordPress e Design Systems).
 
-- Mantém o conteúdo, nome e contatos originais a pedido de fidelidade visual.
-- HTML, CSS, módulos Framer, imagens e fontes estão em dist/.
-- O mural preserva os desenhos públicos disponíveis; novos desenhos ficam no localStorage deste navegador, sem envio ao mural original.
-- O case protegido permanece protegido. Não inclui acesso ao projeto editável no Framer nem ao backend privado.
-- Links de currículo, LinkedIn e e-mail continuam apontando aos destinos originais.
-- Para hospedar, servir dist/ com URLs limpas (por exemplo, /about deve servir about.html). O arquivo _redirects contém o mapeamento.
+## Projetos em destaque
 
+- **SmartEye · Muralha Paulista (PMSP)** — Videomonitoramento tático e reconhecimento facial desenvolvidos na HEX360 (`/smarteye`)
+- **Skyviewer** — Plataforma de geointeligência 3D e monitoramento territorial (`/skyviewer`)
+- **Cozybed** — E-commerce e customizador 3D em tema Shopify customizado (`/cozybed`)
+- **Vértice Agro** — Plataforma analítica de crédito rural e risco climático (`/vertice-agro`)
+
+## Estrutura
+
+- `dist/` — Páginas estáticas, estilos, scripts e assets otimizados do portfólio.
+- `api/ask.js` — Função serverless na Vercel (`POST /api/ask`) para o assistente de IA do portfólio.
+- `server.js` — Servidor Node.js local com suporte a URLs limpas, compressão Brotli/Gzip, ETag e streaming de mídia.
+- `vercel.json` — Configuração de rotas limpas e cabeçalhos de cache para deploy na Vercel.
+
+## Execução local
+
+```bash
+node server.js
+```

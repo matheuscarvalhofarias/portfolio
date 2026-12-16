@@ -9,7 +9,7 @@
       title: 'SmartEye · Muralha Paulista',
       highlight: 'Videomonitoramento Tático e Reconhecimento Facial',
       role: 'Desenvolvedor Front-End @ HEX360',
-      note: '・Demo interativa + operação PMSP',
+      note: '・Em operação na PMSP',
       video: '/assets/projects/muralha-paulista.mp4',
       poster: '/assets/projects/muralha-paulista.jpg'
     },

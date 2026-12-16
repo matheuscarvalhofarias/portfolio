@@ -552,6 +552,127 @@ main {
   background: #0c1017;
 }
 
+/* Blurred Protected System Preview Gate (SmartEye) */
+.preview-gate {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  min-block-size: 22rem;
+  background: #0b0f17;
+  overflow: clip;
+}
+
+.preview-gate-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.preview-gate-backdrop img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  filter: blur(2px) saturate(1.05);
+  transform: scale(1.03);
+}
+
+.preview-gate-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgb(9 13 22 / 0.16) 0%, rgb(9 13 22 / 0.48) 100%);
+}
+
+.preview-gate-overlay {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: clamp(1.25rem, 3.5vw, 2.5rem);
+}
+
+.preview-gate-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-inline-size: 27rem;
+  padding: clamp(1.375rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2rem);
+  background: rgb(15 23 42 / 0.76);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 48px -16px rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.08);
+  backdrop-filter: blur(16px);
+  color: #f8fafc;
+}
+
+.preview-gate-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  padding: 0.3125rem 0.75rem;
+  margin-block-end: 0.9375rem;
+  background: rgb(255 255 255 / 0.1);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 999px;
+  color: #e2e8f0;
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.preview-gate-card h2 {
+  margin: 0 0 0.5rem;
+  color: #ffffff;
+  font-size: clamp(1.1875rem, 1rem + 0.8vw, 1.5rem);
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.preview-gate-card p {
+  margin: 0 0 1.375rem;
+  color: rgb(226 232 240 / 0.86);
+  font-size: 0.875rem;
+  line-height: 1.58;
+  text-wrap: pretty;
+}
+
+.preview-gate-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5625rem;
+  padding: 0.8125rem 1.375rem;
+  background: #25d366;
+  color: #062814;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  box-shadow: 0 10px 24px -8px rgb(37 211 102 / 0.55);
+  transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.preview-gate-cta:hover {
+  background: #2ee171;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -8px rgb(37 211 102 / 0.65);
+}
+
+.preview-gate-cta:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
 .media-card figcaption {
   padding: 0.75rem 1rem;
   color: var(--muted);
@@ -869,6 +990,15 @@ main {
     grid-row: auto;
     grid-template-rows: auto auto;
     padding: 1.25rem;
+  }
+
+  .preview-gate {
+    aspect-ratio: auto;
+    min-block-size: 20rem;
+  }
+
+  .preview-gate-card {
+    padding: 1.25rem 1.125rem;
   }
 }
 
