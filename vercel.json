@@ -1,10 +1,38 @@
 {
   "outputDirectory": "dist",
   "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/assets/(.*)\\.(webp|png|jpg|jpeg|gif|svg|woff|woff2|ttf|otf|mp4|webm|pdf)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(css|js|mjs)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
+  ],
   "rewrites": [
     {
       "source": "/about",
       "destination": "/about.html"
+    },
+    {
+      "source": "/smarteye",
+      "destination": "/smarteye.html"
+    },
+    {
+      "source": "/muralha-paulista",
+      "destination": "/smarteye.html"
     },
     {
       "source": "/skyviewer",
@@ -19,24 +47,20 @@
       "destination": "/vertice-agro.html"
     },
     {
-      "source": "/skynet",
-      "destination": "/skynet.html"
-    },
-    {
       "source": "/cvent-pass",
-      "destination": "/skyviewer.html"
+      "destination": "/smarteye.html"
     },
     {
       "source": "/stardog",
-      "destination": "/cozybed.html"
+      "destination": "/skyviewer.html"
     },
     {
       "source": "/snoozefest",
-      "destination": "/vertice-agro.html"
+      "destination": "/cozybed.html"
     },
     {
       "source": "/dishcovery",
-      "destination": "/skynet.html"
+      "destination": "/vertice-agro.html"
     },
     {
       "source": "/letterboxd-redesign",

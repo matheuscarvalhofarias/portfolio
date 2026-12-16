@@ -325,6 +325,11 @@
   gap: 6px;
 }
 
+.mf-ai-followups {
+  padding-top: 4px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
 .mf-ai-chip {
   appearance: none;
   border: 1px solid rgba(0, 0, 0, 0.1);

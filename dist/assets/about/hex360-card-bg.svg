@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 443 175" fill="none">
+  <rect width="443" height="175" fill="#FFFFFF"/>
+  <g transform="translate(292, 34)">
+    <rect x="8" y="4" width="112" height="104" rx="24" fill="#EFF6FF"/>
+    <path d="M64 20L94 37.5V72.5L64 90L34 72.5V37.5L64 20Z" stroke="#006AE1" stroke-width="4" stroke-linejoin="round"/>
+    <text x="64" y="63" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="800" fill="#006AE1" letter-spacing="-0.5">HEX360</text>
+  </g>
+</svg>

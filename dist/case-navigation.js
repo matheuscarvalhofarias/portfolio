@@ -20,7 +20,7 @@
       const link = event.target.closest?.('a');
       if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
       const url = new URL(link.href, location.href);
-      if (url.origin !== location.origin || !/^\/(cozybed|skyviewer|vertice-agro|skynet|about|playground)\/?$/.test(url.pathname)) return;
+      if (url.origin !== location.origin || !/^\/(smarteye|muralha-paulista|cozybed|skyviewer|vertice-agro|about|playground)\/?$/.test(url.pathname)) return;
       write(departureKey, { path: url.pathname, from: location.href, at: Date.now() });
     }, true);
     window.addEventListener('pageshow', event => {
@@ -34,6 +34,24 @@
   if (departure && departure.path === location.pathname && Date.now() - departure.at < 30000 && document.referrer === departure.from && history.length > 1) {
     history.replaceState({ ...history.state, portfolioHomePrevious: true }, '');
   }
+  // Bypass Framer SPA router on pages like /playground when navigating to standalone HTML pages.
+  const standaloneRouteRe = /^\/(about|smarteye|muralha-paulista|skyviewer|cozybed|vertice-agro)\/?$/;
+  window.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target instanceof Element ? event.target.closest('a') : null;
+    if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
+    const href = link.getAttribute('href') || '';
+    if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
+    try {
+      const url = new URL(href, location.href);
+      if (url.origin === location.origin && standaloneRouteRe.test(url.pathname) && url.pathname !== location.pathname) {
+        event.stopImmediatePropagation();
+        event.preventDefault();
+        window.location.assign(url.pathname + url.search + url.hash);
+      }
+    } catch {}
+  }, true);
+
   document.addEventListener('click', event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest?.('a');
@@ -66,7 +84,7 @@
             </span>
           </button>
           <div class="mf-topbar-divider" aria-hidden="true"></div>
-          <span class="mf-board-pages">3 pages</span>
+          <span class="mf-board-pages">3 páginas</span>
         </div>
         <div class="mf-topbar-dropdown" role="menu">
           <a href="/" role="menuitem">projetos</a>
@@ -126,16 +144,48 @@
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', mountCaseTopbar);
-  } else {
-    mountCaseTopbar();
+  function initCasePressFilters() {
+    const section = document.getElementById('imprensa');
+    if (!section || section.dataset.mfPressReady) return;
+    const tabs = [...section.querySelectorAll('.cs-press-tab')];
+    const cards = [...section.querySelectorAll('.cs-press-card')];
+    if (!tabs.length || !cards.length) return;
+    section.dataset.mfPressReady = '1';
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const filter = tab.dataset.pressFilter;
+        tabs.forEach(btn => {
+          const active = btn === tab;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+        cards.forEach(card => {
+          card.hidden = filter !== 'all' && card.dataset.pressType !== filter;
+        });
+      });
+    });
   }
 
-  if (!document.querySelector('script[src="/ai-assistant.js"]')) {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      mountCaseTopbar();
+      initCasePressFilters();
+    });
+  } else {
+    mountCaseTopbar();
+    initCasePressFilters();
+  }
+
+  function loadAssistant() {
+    if (document.querySelector('script[src="/ai-assistant.js"]')) return;
     const aiScript = document.createElement('script');
     aiScript.src = '/ai-assistant.js';
     aiScript.defer = true;
     document.head.appendChild(aiScript);
+  }
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(loadAssistant, { timeout: 1200 });
+  } else {
+    setTimeout(loadAssistant, 120);
   }
 })();

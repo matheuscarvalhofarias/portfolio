@@ -2,6 +2,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const url = require('url');
+const zlib = require('zlib');
 
 // Load local .env if present (without external dependencies)
 const envPath = path.resolve(__dirname, '.env');
@@ -63,7 +64,8 @@ MINHAS HABILIDADES TÉCNICAS:
 MEUS PROJETOS E RESULTADOS:
 
 - Clientes anteriores: desenvolvi sites para clientes como FUNAI, Guaramix, Feijão Delícia e Biovita (registros no Behance), além de landing pages e sistemas web sob encomenda.
-- Cases visuais no portfólio: Skyviewer (HEX360 · geointeligência 3D), Cozybed (e-commerce/tema Shopify), Vértice Agro (plataforma analítica de crédito rural e risco climático) e Skynet Tech (dashboard de cibersegurança e operações).
+- Muralha Paulista na mídia (/#muralha-paulista): o sistema SmartEye / Muralha Paulista que ajudei a desenvolver para a Polícia Militar de São Paulo (PMSP) já foi destaque no G1 (Campinas), Agência SP (prisões na Neo Química Arena, Vila Belmiro e Allianz Parque), Comunitas (mais de 10 mil câmeras, 98% das cidades paulistas e 19.300+ prisões), Pauta São Paulo (12 prisões no GP de Fórmula 1 em Interlagos), MepeNews (estação Palmeiras–Barra Funda), Gabriel, Prefeitura de São Carlos e YouTube. Quando perguntarem sobre reportagens, notícias ou vídeos dos meus projetos, cite esses destaques e inclua o link /#muralha-paulista.
+- Cases visuais no portfólio: Muralha Paulista · SmartEye (PMSP · monitoramento por câmeras e reconhecimento facial), Skyviewer (HEX360 · geointeligência 3D), Cozybed (e-commerce/tema Shopify) e Vértice Agro (plataforma analítica de crédito rural e risco climático).
 
 MINHA FORMAÇÃO:
 
@@ -297,10 +299,68 @@ const server = http.createServer((req, res) => {
 
   const ext = path.extname(filePath).toLowerCase();
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+  const stat = fs.statSync(filePath);
+  const etag = `W/"${stat.size}-${Math.floor(stat.mtimeMs)}"`;
+
+  const isImmutableMedia = new Set([
+    '.webp', '.png', '.jpg', '.jpeg', '.gif', '.avif',
+    '.mp4', '.webm', '.mp3', '.wav', '.woff', '.woff2', '.ttf', '.otf', '.pdf'
+  ]).has(ext);
+  const cacheControl = isImmutableMedia
+    ? 'public, max-age=31536000, immutable'
+    : 'public, max-age=0, must-revalidate';
+
+  const baseHeaders = {
+    'Content-Type': contentType,
+    'Cache-Control': cacheControl,
+    'ETag': etag,
+    'Access-Control-Allow-Origin': '*',
+    'Accept-Ranges': 'bytes',
+  };
+
+  if (req.headers['if-none-match'] === etag && !req.headers.range) {
+    res.writeHead(304, baseHeaders);
+    return res.end();
+  }
+
+  // HTTP Range support for fast video scrubbing and instant first-frame streaming
+  const rangeHeader = req.headers.range;
+  if (rangeHeader && (ext === '.mp4' || ext === '.webm' || ext === '.mp3' || ext === '.wav')) {
+    const match = /bytes=(\d*)-(\d*)/.exec(rangeHeader);
+    if (match) {
+      const start = match[1] ? parseInt(match[1], 10) : 0;
+      const end = match[2] ? Math.min(parseInt(match[2], 10), stat.size - 1) : stat.size - 1;
+      if (start >= stat.size || start > end) {
+        res.writeHead(416, { 'Content-Range': `bytes */${stat.size}` });
+        return res.end();
+      }
+      res.writeHead(206, {
+        ...baseHeaders,
+        'Content-Range': `bytes ${start}-${end}/${stat.size}`,
+        'Content-Length': end - start + 1,
+      });
+      if (req.method === 'HEAD') return res.end();
+      return fs.createReadStream(filePath, { start, end }).pipe(res);
+    }
+  }
+
+  // Brotli / Gzip compression for text assets
+  const compressible = new Set(['.html', '.css', '.js', '.mjs', '.json', '.svg']);
+  const acceptEnc = String(req.headers['accept-encoding'] || '');
+  if (compressible.has(ext) && stat.size > 1024 && req.method !== 'HEAD') {
+    if (acceptEnc.includes('br')) {
+      res.writeHead(200, { ...baseHeaders, 'Content-Encoding': 'br', 'Vary': 'Accept-Encoding' });
+      return fs.createReadStream(filePath).pipe(zlib.createBrotliCompress({ params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 } })).pipe(res);
+    }
+    if (acceptEnc.includes('gzip')) {
+      res.writeHead(200, { ...baseHeaders, 'Content-Encoding': 'gzip', 'Vary': 'Accept-Encoding' });
+      return fs.createReadStream(filePath).pipe(zlib.createGzip({ level: 6 })).pipe(res);
+    }
+  }
 
   res.writeHead(200, {
-    'Content-Type': contentType,
-    'Access-Control-Allow-Origin': '*',
+    ...baseHeaders,
+    'Content-Length': stat.size,
   });
 
   if (req.method === 'HEAD') {
@@ -308,7 +368,7 @@ const server = http.createServer((req, res) => {
   }
 
   const stream = fs.createReadStream(filePath);
-  stream.on('error', (err) => {
+  stream.on('error', () => {
     if (!res.headersSent) {
       res.writeHead(500, { 'Content-Type': 'text/plain' });
     }

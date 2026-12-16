@@ -5,6 +5,7 @@
   const HINT_DISMISSED_KEY = 'mf:ai-hint-dismissed';
   const SUGGESTIONS = [
     'Qual foi sua experiência na HEX360?',
+    'Quero ver reportagens sobre seus projetos',
     'Quais tecnologias e ferramentas você domina?',
     'Você está disponível para vagas agora?'
   ];
@@ -13,6 +14,10 @@
     [
       'qual foi sua experiencia na hex360',
       'Na HEX360 (jan/2025 a set/2026), atuei como Desenvolvedor Front-End. Desenvolvi o Skyfield (agronegócio) e o SmartEye, plataforma de monitoramento por câmeras adotada pela Polícia Militar de São Paulo, junto com a equipe de desenvolvimento, e fiz manutenção do Skynet, produto principal da HEX360, prototipando novas telas para o front-end, trabalhando com Vue 3, TypeScript, MapLibre, Deck.gl e Figma.'
+    ],
+    [
+      'quero ver reportagens sobre seus projetos',
+      'O sistema SmartEye / Muralha Paulista que ajudei a desenvolver para a Polícia Militar de São Paulo (PMSP) saiu no G1, Agência SP, Comunitas, Pauta São Paulo, MepeNews e YouTube — são mais de 10 mil câmeras, 98% das cidades paulistas e 19.300+ prisões (incluindo GP de F1, Neo Química Arena, Vila Belmiro, Allianz Parque e Metrô). Reuni todas as matérias e vídeos aqui: /#muralha-paulista'
     ],
     [
       'quais tecnologias e ferramentas voce domina',
@@ -42,8 +47,8 @@
     document.head.appendChild(link);
   }
 
-  function appendFormattedText(container, text) {
-    const tokenRegex = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(matheusffarias\.98@gmail\.com|https?:\/\/[^\s)]+|linkedin\.com\/in\/matheusfariasdecarvalho|github\.com\/matheuscarvalhofarias)/gi;
+  function appendFormattedText(container, text, onInternalNavigate) {
+    const tokenRegex = /\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/#[^\s)]+)\)|(matheusffarias\.98@gmail\.com|https?:\/\/[^\s)]+|\/#muralha-paulista|linkedin\.com\/in\/matheusfariasdecarvalho|github\.com\/matheuscarvalhofarias)/gi;
     let last = 0;
     let match;
     while ((match = tokenRegex.exec(text)) !== null) {
@@ -54,7 +59,21 @@
       const mdUrl = match[2];
       const raw = mdUrl || match[3];
       const a = document.createElement('a');
-      if (raw.includes('@') && !mdUrl) {
+      if (raw.startsWith('/#')) {
+        a.href = raw;
+        a.textContent = mdLabel || 'Ver reportagens do Muralha Paulista ↓';
+        a.addEventListener('click', (event) => {
+          const targetId = raw.slice(2);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            event.preventDefault();
+            if (onInternalNavigate) onInternalNavigate();
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            try { sessionStorage.setItem('portfolio:return-home', JSON.stringify({ at: Date.now() })); } catch {}
+          }
+        });
+      } else if (raw.includes('@') && !mdUrl) {
         a.href = `mailto:${raw}`;
         a.textContent = raw;
       } else if (/whatsapp\.com|wa\.me/i.test(raw)) {
@@ -142,6 +161,7 @@
     const hintEl = dock.querySelector('.mf-ai-hint');
 
     let history = [];
+    let askedSuggestions = new Set();
     let busy = false;
     let hintTimer = null;
 
@@ -196,7 +216,7 @@
       const el = document.createElement('div');
       el.className = `mf-ai-msg mf-ai-msg-${kind}`;
       if (kind === 'model') {
-        appendFormattedText(el, text);
+        appendFormattedText(el, text, () => setOpen(false));
       } else {
         el.textContent = text;
       }
@@ -215,13 +235,46 @@
       return el;
     }
 
+    function clearFollowups() {
+      bodyEl.querySelectorAll('.mf-ai-followups').forEach((el) => el.remove());
+    }
+
+    function renderFollowupSuggestions() {
+      clearFollowups();
+      const remaining = SUGGESTIONS.filter((text) => !askedSuggestions.has(normalizeQuestion(text)));
+      if (remaining.length === 0) return;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'mf-ai-followups';
+
+      const chips = document.createElement('div');
+      chips.className = 'mf-ai-chips';
+      for (const text of remaining) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mf-ai-chip';
+        btn.textContent = text;
+        btn.addEventListener('click', () => ask(text));
+        chips.appendChild(btn);
+      }
+
+      wrap.appendChild(chips);
+      bodyEl.appendChild(wrap);
+      bodyEl.scrollTop = bodyEl.scrollHeight;
+    }
+
     async function ask(rawQuestion) {
       const question = rawQuestion.trim();
       if (!question || busy) return;
 
       if (history.length === 0) {
         bodyEl.innerHTML = '';
+      } else {
+        clearFollowups();
       }
+
+      const normalized = normalizeQuestion(question);
+      askedSuggestions.add(normalized);
 
       setOpen(true);
       clearBtn.hidden = false;
@@ -230,7 +283,7 @@
 
       appendMessage('user', question);
 
-      const instant = INSTANT_ANSWERS.get(normalizeQuestion(question));
+      const instant = INSTANT_ANSWERS.get(normalized);
       if (instant) {
         busy = true;
         sendBtn.disabled = true;
@@ -240,6 +293,7 @@
           appendMessage('model', instant);
           history.push({ role: 'user', text: question }, { role: 'model', text: instant });
           if (history.length > 6) history = history.slice(-6);
+          renderFollowupSuggestions();
           busy = false;
           sendBtn.disabled = false;
           input.focus();
@@ -269,9 +323,11 @@
           history.push({ role: 'user', text: question }, { role: 'model', text: answer });
           if (history.length > 6) history = history.slice(-6);
         }
+        renderFollowupSuggestions();
       } catch {
         typingEl.remove();
         appendMessage('error', 'Sem conexão com o servidor do portfólio. Tente novamente.');
+        renderFollowupSuggestions();
       } finally {
         busy = false;
         sendBtn.disabled = false;
@@ -300,6 +356,7 @@
 
     clearBtn.addEventListener('click', () => {
       history = [];
+      askedSuggestions.clear();
       renderEmptyState();
       input.focus();
     });

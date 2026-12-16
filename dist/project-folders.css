@@ -1,4 +1,6 @@
 .project-folders {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 28rem;
   margin-block-start: 0.5rem;
   padding-block: 3rem 0.5rem;
   border-block-start: 1px solid var(--border, #dce2e9);

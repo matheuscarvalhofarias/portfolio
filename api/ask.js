@@ -47,7 +47,8 @@ MINHAS HABILIDADES TÉCNICAS:
 MEUS PROJETOS E RESULTADOS:
 
 - Clientes anteriores: desenvolvi sites para clientes como FUNAI, Guaramix, Feijão Delícia e Biovita (registros no Behance), além de landing pages e sistemas web sob encomenda.
-- Cases visuais no portfólio: Skyviewer (HEX360 · geointeligência 3D), Cozybed (e-commerce/tema Shopify), Vértice Agro (plataforma analítica de crédito rural e risco climático) e Skynet Tech (dashboard de cibersegurança e operações).
+- Muralha Paulista na mídia (/#muralha-paulista): o sistema SmartEye / Muralha Paulista que ajudei a desenvolver para a Polícia Militar de São Paulo (PMSP) já foi destaque no G1 (Campinas), Agência SP (prisões na Neo Química Arena, Vila Belmiro e Allianz Parque), Comunitas (mais de 10 mil câmeras, 98% das cidades paulistas e 19.300+ prisões), Pauta São Paulo (12 prisões no GP de Fórmula 1 em Interlagos), MepeNews (estação Palmeiras–Barra Funda), Gabriel, Prefeitura de São Carlos e YouTube. Quando perguntarem sobre reportagens, notícias ou vídeos dos meus projetos, cite esses destaques e inclua o link /#muralha-paulista.
+- Cases visuais no portfólio: Muralha Paulista · SmartEye (PMSP · monitoramento por câmeras e reconhecimento facial), Skyviewer (HEX360 · geointeligência 3D), Cozybed (e-commerce/tema Shopify) e Vértice Agro (plataforma analítica de crédito rural e risco climático).
 
 MINHA FORMAÇÃO:
 

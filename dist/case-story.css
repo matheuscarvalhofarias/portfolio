@@ -39,6 +39,11 @@
   scroll-margin-block-start: 4.5rem;
 }
 
+.cs-chapter:nth-of-type(n + 2) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 44rem;
+}
+
 .cs-chapter:last-of-type {
   border-block-end: 0;
   padding-block-end: clamp(2.5rem, 4vw, 3.5rem);
@@ -648,6 +653,206 @@
   text-wrap: pretty;
 }
 
+/* Press Coverage Grid with Covers (SmartEye / Muralha Paulista) */
+.cs-press-filters {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  padding: 0.375rem;
+  margin-block-end: 1.5rem;
+  background: var(--surface-2);
+  border: 1px solid rgb(15 23 42 / 0.08);
+  border-radius: 14px;
+}
+
+.cs-press-tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  padding: 0.5rem 0.9375rem;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+
+.cs-press-tab span {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: rgb(15 23 42 / 0.06);
+  padding: 0.125rem 0.4375rem;
+  border-radius: 999px;
+}
+
+.cs-press-tab:hover {
+  color: var(--ink);
+}
+
+.cs-press-tab.is-active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgb(15 23 42 / 0.08);
+}
+
+.cs-press-tab.is-active span {
+  background: var(--accent-tint);
+  color: var(--accent-ink);
+}
+
+.cs-press-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.125rem;
+}
+
+.cs-press-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid rgb(15 23 42 / 0.08);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.cs-press-card[hidden] {
+  display: none;
+}
+
+.cs-press-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-border);
+  box-shadow: 0 4px 10px rgb(15 23 42 / 0.06), 0 16px 32px -14px rgb(15 23 42 / 0.14);
+}
+
+.cs-press-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0f172a;
+  overflow: hidden;
+  border-block-end: 1px solid rgb(15 23 42 / 0.06);
+  flex-shrink: 0;
+}
+
+.cs-press-thumb img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-press-card:hover .cs-press-thumb img {
+  transform: scale(1.04);
+}
+
+.cs-press-play {
+  position: absolute;
+  inset-inline-end: 0.75rem;
+  inset-block-end: 0.75rem;
+  inline-size: 2.125rem;
+  block-size: 2.125rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  padding-inline-start: 2px;
+  background: rgb(15 23 42 / 0.78);
+  color: #ffffff;
+  font-size: 0.75rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.25);
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.cs-press-card:hover .cs-press-play {
+  background: var(--accent);
+  transform: scale(1.06);
+}
+
+.cs-press-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+  padding: 1.125rem 1.25rem 1.25rem;
+}
+
+.cs-press-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.cs-press-source {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+
+.cs-press-kind {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 0.1875rem 0.5rem;
+  border-radius: 999px;
+  background: var(--surface-3);
+  color: var(--ink-2);
+  line-height: 1.3;
+}
+
+.cs-press-kind-video {
+  background: var(--accent-tint);
+  color: var(--accent-ink);
+}
+
+.cs-press-arrow {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: transform 160ms ease, color 160ms ease;
+}
+
+.cs-press-card:hover .cs-press-arrow {
+  color: var(--accent-ink);
+  transform: translate(2px, -2px);
+}
+
+.cs-press-card h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.cs-press-card p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
 /* Reflection & Contact CTA */
 .cs-reflection {
   margin-block-start: 2.75rem;
@@ -696,6 +901,12 @@
 }
 
 /* Responsive Breakpoints */
+@media (max-width: 960px) {
+  .cs-press-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 820px) {
   .cs-scope,
   .cs-decision,
@@ -727,7 +938,8 @@
   .cs-stats,
   .cs-tensions,
   .cs-flow,
-  .cs-scenario-grid {
+  .cs-scenario-grid,
+  .cs-press-grid {
     grid-template-columns: 1fr;
     gap: 0.875rem;
   }
@@ -756,6 +968,16 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .cs-press-card,
+  .cs-press-thumb img,
+  .cs-press-play,
+  .cs-press-arrow,
+  .cs-press-tab {
+    transition: none;
+  }
+}
+
 @media (forced-colors: active) {
   .cs-toc,
   .cs-stats > div,
@@ -772,6 +994,8 @@
   .cs-scenario-label,
   .cs-scenario-grid article,
   .cs-measure,
+  .cs-press-card,
+  .cs-press-filters,
   .cs-contact {
     border: 1px solid CanvasText;
     box-shadow: none;

@@ -1,19 +1,33 @@
 (() => {
   const projects = [
     {
-      match: ['cvent-pass', 'cvent', 'Reducing Cognitive Load', 'skyviewer'],
-      href: '/skyviewer',
-      badge: 'Geoint & Inteligência 3D',
+      slot: 'cvent',
+      href: '/smarteye',
+      badge: 'SmartEye & PMSP',
       badgeBg: '#006ae1',
       highlightBg: 'rgba(0, 106, 225, 0.15)',
+      title: 'SmartEye · Muralha Paulista',
+      highlight: 'Videomonitoramento Tático e Reconhecimento Facial',
+      role: 'Desenvolvedor Front-End @ HEX360',
+      note: '・Demo interativa + operação PMSP',
+      video: '/assets/projects/muralha-paulista.mp4',
+      poster: '/assets/projects/muralha-paulista.jpg'
+    },
+    {
+      slot: 'stardog',
+      href: '/skyviewer',
+      badge: 'Geoint & Inteligência 3D',
+      badgeBg: '#4c23d8',
+      highlightBg: 'rgba(76, 35, 216, 0.15)',
       title: 'Skyviewer · Monitoramento Territorial',
       highlight: 'com Mapbox 3D e Análise Espacial',
       role: 'Product Designer & Front-End @ HEX360',
       note: '・Entregue em produção',
-      video: '/assets/projects/skyviewer.mp4'
+      video: '/assets/projects/skyviewer.mp4',
+      poster: '/assets/projects/skyviewer.png'
     },
     {
-      match: ['stardog', 'Who are you', 'cozybed'],
+      slot: 'snoozefest',
       href: '/cozybed',
       badge: 'E-commerce & Brand Experience',
       badgeBg: '#e05a1b',
@@ -22,10 +36,11 @@
       highlight: 'e Customizador 3D de Roupa de Cama',
       role: 'UI/UX Designer & Web Developer @ Cozybed',
       note: '・Tema Shopify Customizado',
-      video: '/assets/projects/cozybed.mp4'
+      video: '/assets/projects/cozybed.mp4',
+      poster: '/assets/projects/cozybed.webp'
     },
     {
-      match: ['snoozefest', 'Sleeping Habits', 'vertice-agro'],
+      slot: 'dishcovery',
       href: '/vertice-agro',
       badge: 'AgTech & Finanças Rurais',
       badgeBg: '#0d8a4e',
@@ -34,35 +49,58 @@
       highlight: 'e Análise de Risco Climático',
       role: 'Product Designer @ Vértice Agro',
       note: '・Plataforma Analítica Web',
-      video: '/assets/projects/vertice-agro.mp4'
-    },
-    {
-      match: ['dishcovery', 'Meal Kits', 'skynet'],
-      href: '/skynet',
-      badge: 'Cybersecurity & Operations UI',
-      badgeBg: '#4c23d8',
-      highlightBg: 'rgba(76, 35, 216, 0.15)',
-      title: 'Skynet Tech · Dashboard Cibersegurança',
-      highlight: 'para Monitoramento de Alta Densidade',
-      role: 'UI Designer & Component System @ Skynet',
-      note: '・Design System & UI Kit',
-      video: '/assets/projects/skynet.mp4'
+      video: '/assets/projects/vertice-agro.mp4',
+      poster: '/assets/projects/vertice-agro.png'
     }
   ];
 
-  // These cases are standalone HTML pages. Framer's original React click
-  // handlers retain the old routes even after the card href is updated.
-  // Intercept before React handles the event and use the real document route.
+  const bySlot = new Map(projects.map((p) => [p.slot, p]));
+  const observedVideos = new WeakSet();
+
+  const videoObserver = 'IntersectionObserver' in window
+    ? new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          const vid = entry.target;
+          if (entry.isIntersecting) {
+            const targetSrc = vid.dataset.mfSrc;
+            if (targetSrc && (!vid.src || !vid.src.includes(targetSrc))) {
+              vid.src = targetSrc;
+              vid.load();
+            }
+            if (vid.paused) vid.play().catch(() => {});
+          } else if (!vid.paused) {
+            vid.pause();
+          }
+        }
+      }, { rootMargin: '240px 0px' })
+    : null;
+
+  // Intercept before Framer React handles clicks so standalone HTML routes load directly.
+  const standaloneRouteRe = /^\/(about|smarteye|muralha-paulista|skyviewer|cozybed|vertice-agro)\/?$/;
   window.addEventListener('click', event => {
-    const card = event.target instanceof Element ? event.target.closest('a') : null;
-    if (!card) return;
-    const href = card.getAttribute('href') || '';
-    const project = projects.find(p => p.href === href || p.href === card.dataset.mfApplied);
-    if (!project) return;
-    event.stopImmediatePropagation();
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || card.target === '_blank' || card.hasAttribute('download')) return;
-    event.preventDefault();
-    window.location.assign(project.href);
+    const link = event.target instanceof Element ? event.target.closest('a') : null;
+    if (!link) return;
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === '_blank' || link.hasAttribute('download')) return;
+
+    const slot = link.getAttribute('data-framer-name') || '';
+    const href = link.getAttribute('href') || '';
+    const project = bySlot.get(slot) || projects.find(p => p.href === href || p.href === link.dataset.mfApplied);
+    if (project) {
+      event.stopImmediatePropagation();
+      event.preventDefault();
+      window.location.assign(project.href);
+      return;
+    }
+
+    if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
+    try {
+      const targetUrl = new URL(href, location.href);
+      if (targetUrl.origin === location.origin && standaloneRouteRe.test(targetUrl.pathname)) {
+        event.stopImmediatePropagation();
+        event.preventDefault();
+        window.location.assign(targetUrl.pathname + targetUrl.search + targetUrl.hash);
+      }
+    } catch {}
   }, true);
 
   function applyProject(card, p) {
@@ -71,11 +109,8 @@
       card.setAttribute('href', p.href);
     }
 
-    // Leave the badge chip (.framer-1wfgy2p / .framer-1vpehe2) to Framer Motion's
-    // native idle/hover variant animation so hover expansion stays smooth.
     const badge = card.querySelector('.framer-1wfgy2p h6, .framer-1vpehe2 h6, .framer-dd6atx h6');
 
-    // Update Title H2 with matching highlight text color and background tint
     const h2 = card.querySelector('h2');
     if (h2) {
       const h2Container = h2.closest('[data-framer-component-type="RichTextContainer"]');
@@ -88,12 +123,11 @@
       }
     }
 
-    // Update Role & Note H6 (match role color to the project's exact color)
     const h6s = card.querySelectorAll('h6');
     h6s.forEach(h6 => {
       if ((badge && h6 === badge) || h6.closest('.framer-dd6atx, .framer-1wfgy2p, .framer-1vpehe2')) return;
       const text = h6.textContent.trim();
-      if (text.includes('@') || text.includes('Designer') || text.includes('Intern') || text.includes('Researcher') || text.includes('Developer')) {
+      if (text.includes('@') || text.includes('Designer') || text.includes('Desenvolvedor') || text.includes('Intern') || text.includes('Researcher') || text.includes('Developer')) {
         if (text !== p.role) h6.textContent = p.role;
         if (h6.style.getPropertyValue('--framer-text-color') !== p.badgeBg) {
           h6.style.setProperty('--framer-text-color', p.badgeBg);
@@ -104,56 +138,106 @@
           roleContainer.style.setProperty('--extracted-1w1cjl5', p.badgeBg);
           roleContainer.style.setProperty('--framer-text-color', p.badgeBg);
         }
-      } else if (text.startsWith('・') || text.includes('Delivered') || text.includes('Handed') || text.includes('Project') || text.includes('Entregue') || text.includes('Tema') || text.includes('Plataforma') || text.includes('Design System')) {
+      } else if (text.startsWith('・') || text.includes('Delivered') || text.includes('Handed') || text.includes('Project') || text.includes('Entregue') || text.includes('Tema') || text.includes('Plataforma') || text.includes('Design System') || text.includes('operação') || text.includes('Demo')) {
         if (text !== p.note) h6.textContent = p.note;
       }
     });
 
-    // Ensure Video plays smoothly
     const vid = card.querySelector('video');
     if (vid) {
-      if (vid.hasAttribute('preload')) vid.removeAttribute('preload');
       vid.autoplay = true;
       vid.loop = true;
       vid.muted = true;
       vid.playsInline = true;
-      if (vid.src && !vid.src.includes(p.video)) {
-        vid.src = p.video;
+      vid.preload = 'metadata';
+      if (p.poster && vid.poster !== location.origin + p.poster) {
+        vid.poster = p.poster;
       }
-      if (vid.paused) {
+      vid.dataset.mfSrc = p.video;
+      if (videoObserver) {
+        if (!observedVideos.has(vid)) {
+          observedVideos.add(vid);
+          videoObserver.observe(vid);
+        }
+      } else if (!vid.src || !vid.src.includes(p.video)) {
+        vid.src = p.video;
+        vid.load();
         vid.play().catch(() => {});
       }
     }
   }
 
+  let rafPending = false;
   function updateCards() {
-    const anchors = document.querySelectorAll('a[href*="cvent"], a[href*="stardog"], a[href*="snoozefest"], a[href*="dishcovery"], a[href*="skyviewer"], a[href*="cozybed"], a[href*="vertice-agro"], a[href*="skynet"], a[data-mf-applied]');
+    rafPending = false;
+    const anchors = document.querySelectorAll('a[data-framer-name="cvent"], a[data-framer-name="stardog"], a[data-framer-name="snoozefest"], a[data-framer-name="dishcovery"]');
     anchors.forEach(a => {
-      const href = a.getAttribute('href') || '';
-      for (const p of projects) {
-        if (p.match.some(m => href.includes(m) || a.textContent.includes(m)) || a.dataset.mfApplied === p.href) {
-          applyProject(a, p);
-          break;
-        }
-      }
+      const slot = a.getAttribute('data-framer-name');
+      const project = bySlot.get(slot);
+      if (project) applyProject(a, project);
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', updateCards);
-  } else {
-    updateCards();
+  function scheduleUpdate() {
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(updateCards);
   }
 
-  const observer = new MutationObserver(updateCards);
-  observer.observe(document.body || document.documentElement, { childList: true, subtree: true });
-  window.addEventListener('load', updateCards);
-  setInterval(updateCards, 500);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scheduleUpdate);
+  } else {
+    scheduleUpdate();
+  }
 
-  if (!document.querySelector('script[src="/ai-assistant.js"]')) {
+  const observer = new MutationObserver(scheduleUpdate);
+  observer.observe(document.body || document.documentElement, { childList: true, subtree: true });
+  window.addEventListener('load', () => {
+    scheduleUpdate();
+    // Disconnect subtree observer once Framer hydration has settled to keep main thread idle.
+    setTimeout(() => observer.disconnect(), 2500);
+  });
+  window.addEventListener('resize', scheduleUpdate, { passive: true });
+  window.addEventListener('pageshow', scheduleUpdate);
+
+  // Defer AI assistant script load until the browser is idle so it never competes with LCP.
+  function loadAssistant() {
+    if (document.querySelector('script[src="/ai-assistant.js"]')) return;
     const aiScript = document.createElement('script');
     aiScript.src = '/ai-assistant.js';
     aiScript.defer = true;
     document.head.appendChild(aiScript);
+  }
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(loadAssistant, { timeout: 1200 });
+  } else {
+    setTimeout(loadAssistant, 120);
+  }
+
+  function initPressFilters() {
+    const section = document.getElementById('muralha-paulista');
+    if (!section || section.dataset.mfPressReady) return;
+    section.dataset.mfPressReady = '1';
+    const tabs = [...section.querySelectorAll('.mf-press-tab')];
+    const cards = [...section.querySelectorAll('.mf-press-card')];
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const filter = tab.dataset.pressFilter;
+        tabs.forEach((btn) => {
+          const active = btn === tab;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+        cards.forEach((card) => {
+          card.hidden = filter !== 'all' && card.dataset.pressType !== filter;
+        });
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPressFilters);
+  } else {
+    initPressFilters();
   }
 })();

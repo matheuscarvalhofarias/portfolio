@@ -522,6 +522,19 @@ main {
   line-height: 1.3;
 }
 
+.browser-bar-action {
+  margin-inline-start: auto;
+  color: var(--accent-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.browser-bar-action:hover {
+  text-decoration: underline;
+}
+
 .media-card video {
   display: block;
   inline-size: 100%;
@@ -529,6 +542,14 @@ main {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   background: var(--surface-2);
+}
+
+.media-card iframe {
+  display: block;
+  inline-size: 100%;
+  block-size: clamp(28rem, 56vw, 38rem);
+  border: 0;
+  background: #0c1017;
 }
 
 .media-card figcaption {
@@ -713,6 +734,8 @@ main {
 .site-footer {
   position: relative;
   overflow: clip;
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 20rem;
   text-align: center;
   padding: 4.5rem 1.5rem 3rem;
   background: var(--surface-2);
@@ -731,7 +754,7 @@ main {
   inset-block-end: 0;
   inline-size: clamp(12.5rem, 23vw, 19.5rem);
   aspect-ratio: 1024 / 758;
-  background: url("/assets/rengoku-desk.png") bottom right / contain no-repeat;
+  background: url("/assets/rengoku-desk.webp") bottom right / contain no-repeat;
   -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5.5%, #000 100%);
   mask-image: linear-gradient(to right, transparent 0%, #000 5.5%, #000 100%);
   pointer-events: none;
@@ -801,7 +824,7 @@ main {
   .site-footer::after {
     inset-inline: 0;
     inline-size: 100%;
-    background: url("/assets/rengoku-desk.png") bottom center / 100% auto no-repeat;
+    background: url("/assets/rengoku-desk.webp") bottom center / 100% auto no-repeat;
     -webkit-mask-image: none;
     mask-image: none;
   }
