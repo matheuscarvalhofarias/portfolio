@@ -34,10 +34,12 @@
       visibleSince ||= performance.now();
       if (performance.now() - visibleSince > 16) return finish();
     } else visibleSince = 0;
-    if (performance.now() - started > 9000) {
-      loader.querySelector('[role="status"]').textContent = 'Está demorando um pouco mais…';
-      loader.querySelector('.home-loading-actions').hidden = false;
-    }
+    // Hard cap: the page content is server-rendered, so never keep the
+    // loader in front of it waiting on Framer hydration. On a slow
+    // connection the hero may take long to reach full opacity (or the
+    // intro overlay may never clear), which trapped visitors on the
+    // loading screen indefinitely.
+    if (performance.now() - started > 3000) return finish();
     rafId = requestAnimationFrame(check);
   }
   loader.querySelector('[data-loading-retry]').addEventListener('click', () => location.reload());
