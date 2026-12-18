@@ -196,6 +196,10 @@
         vid.preload = 'none';
         vid.style.objectFit = 'cover';
         vid.style.objectPosition = p.posterPos || 'top center';
+        vid.style.backgroundImage = `url("${p.poster}")`;
+        vid.style.backgroundSize = 'cover';
+        vid.style.backgroundPosition = p.posterPos || 'center center';
+        vid.style.backgroundRepeat = 'no-repeat';
         if (vid.hasAttribute('src')) {
           vid.pause();
           vid.removeAttribute('src');
@@ -203,6 +207,22 @@
         }
         if (vid.poster !== location.origin + p.poster) {
           vid.poster = p.poster;
+        }
+        // Keep the real cover locked even if Framer React re-renders <video> on scroll/hover.
+        if (!vid.dataset.mfPosterLocked) {
+          vid.dataset.mfPosterLocked = '1';
+          const lockObserver = new MutationObserver(() => {
+            if (vid.poster !== location.origin + p.poster) {
+              vid.poster = p.poster;
+            }
+            if (vid.style.backgroundImage !== `url("${p.poster}")`) {
+              vid.style.backgroundImage = `url("${p.poster}")`;
+              vid.style.backgroundSize = 'cover';
+              vid.style.backgroundPosition = p.posterPos || 'center center';
+              vid.style.backgroundRepeat = 'no-repeat';
+            }
+          });
+          lockObserver.observe(vid, { attributes: true, attributeFilter: ['poster', 'style', 'src'] });
         }
       }
     }
