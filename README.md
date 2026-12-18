@@ -1,6 +1,10 @@
 # Portfólio — Matheus Farias
 
-Portfólio pessoal de **Matheus Farias** — Product Designer & Desenvolvedor Front-End (Vue 3, TypeScript, WordPress e Design Systems).
+Portfólio pessoal de **Matheus Farias** — Desenvolvedor Front-End Júnior (Vue 3, TypeScript, JavaScript e WordPress), com experiência em UX/UI como diferencial.
+
+**Demo:** https://portfolio-omega-ivory-17.vercel.app
+
+![Portfólio — home](docs/screenshot.png)
 
 ## Projetos em destaque
 
