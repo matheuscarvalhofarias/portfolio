@@ -81,6 +81,20 @@
       video: null,
       poster: '/assets/projects/frotaviva-cover.webp',
       posterPos: 'center top'
+    },
+    {
+      slot: 'auditor-seo',
+      href: '/auditor-seo',
+      badge: 'Auditoria SEO & CWV · Vue 3 + TypeScript',
+      badgeBg: '#18181B',
+      highlightBg: 'rgba(24, 24, 27, 0.10)',
+      title: 'Auditor de Site',
+      highlight: 'PageSpeed traduzido e concorrentes do nicho',
+      role: 'Desenvolvedor Front-End · Portfólio',
+      note: '・API PSI v5 · WhatsApp/PDF · 27 testes',
+      video: null,
+      poster: '/assets/projects/auditor-seo-cover.webp',
+      posterPos: 'center top'
     }
   ];
 
@@ -109,7 +123,7 @@
     : null;
 
   // Intercept before Framer React handles clicks so standalone HTML routes load directly.
-  const standaloneRouteRe = /^\/(about|smarteye|muralha-paulista|skyviewer|cozybed|vertice-agro|sonddar|frotaviva|playground|habilidades)\/?$/;
+  const standaloneRouteRe = /^\/(about|smarteye|muralha-paulista|skyviewer|cozybed|vertice-agro|sonddar|frotaviva|auditor-seo|playground|habilidades)\/?$/;
   window.addEventListener('click', event => {
     const link = event.target instanceof Element ? event.target.closest('a') : null;
     if (!link) return;
@@ -278,9 +292,9 @@
     if (h2) delete h2.dataset.mfTitle;
   }
 
-  // Inject extra portfolio cards (Sonddar, FrotaViva) without squeezing existing 2-up rows.
+  // Inject extra portfolio cards (Sonddar, FrotaViva, Auditor de Site) without squeezing existing 2-up rows.
   function ensureExtraCards() {
-    const needSlots = ['sonddar', 'frotaviva'];
+    const needSlots = ['sonddar', 'frotaviva', 'auditor-seo'];
     if (needSlots.every((s) => document.querySelector(`a[data-framer-name="${s}"]`))) return;
 
     const dishAnchor = document.querySelector('a[data-framer-name="dishcovery"]');
@@ -293,23 +307,47 @@
 
     const rowDir = window.getComputedStyle(row).flexDirection;
     if (rowDir === 'row' && dishAnchor) {
-      if (row.parentElement.querySelector('[data-mf-extra-row="1"]')) return;
-      const clonedRow = row.cloneNode(true);
-      clonedRow.dataset.mfExtraRow = '1';
-      clonedRow.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
-      clonedRow.querySelectorAll('[data-mf-poster-locked]').forEach((el) => el.removeAttribute('data-mf-poster-locked'));
-      const slotAnchors = Array.from(clonedRow.querySelectorAll('a[data-framer-name]'));
-      if (slotAnchors[0]) prepareClonedCard(slotAnchors[0], 'sonddar');
-      if (slotAnchors[1]) prepareClonedCard(slotAnchors[1], 'frotaviva');
-      for (let i = 2; i < slotAnchors.length; i++) {
-        slotAnchors[i].parentElement?.remove();
+      const extraRows = [
+        { key: '1', slots: ['sonddar', 'frotaviva'] },
+        { key: '2', slots: ['auditor-seo'] },
+      ];
+      let insertAfterRow = row;
+      for (const spec of extraRows) {
+        const existingRow = row.parentElement.querySelector(`[data-mf-extra-row="${spec.key}"]`);
+        if (existingRow) {
+          insertAfterRow = existingRow;
+          continue;
+        }
+        const clonedRow = row.cloneNode(true);
+        clonedRow.dataset.mfExtraRow = spec.key;
+        clonedRow.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+        clonedRow.querySelectorAll('[data-mf-poster-locked]').forEach((el) => el.removeAttribute('data-mf-poster-locked'));
+        const slotAnchors = Array.from(clonedRow.querySelectorAll('a[data-framer-name]'));
+        spec.slots.forEach((slotName, idx) => {
+          if (slotAnchors[idx]) prepareClonedCard(slotAnchors[idx], slotName);
+        });
+        for (let i = spec.slots.length; i < slotAnchors.length; i++) {
+          const emptySlotWrap = slotAnchors[i].closest('.framer-1b99l1z-container') || slotAnchors[i].parentElement;
+          if (i === 1 && emptySlotWrap) {
+            // Mantém a largura de 2 colunas equilibrada sem esticar o card único.
+            emptySlotWrap.innerHTML = '';
+            emptySlotWrap.setAttribute('aria-hidden', 'true');
+            emptySlotWrap.style.visibility = 'hidden';
+            emptySlotWrap.style.pointerEvents = 'none';
+          } else {
+            emptySlotWrap?.remove();
+          }
+        }
+        insertAfterRow.after(clonedRow);
+        insertAfterRow = clonedRow;
       }
-      row.after(clonedRow);
       return;
     }
 
     // Stacked column layout (mobile): append missing cards vertically after refAnchor's wrapper.
-    const mobileSlots = dishAnchor ? ['sonddar', 'frotaviva'] : ['dishcovery', 'sonddar', 'frotaviva'];
+    const mobileSlots = dishAnchor
+      ? ['sonddar', 'frotaviva', 'auditor-seo']
+      : ['dishcovery', 'sonddar', 'frotaviva', 'auditor-seo'];
     let insertAfter = cardWrap;
     for (const slotName of mobileSlots) {
       const existing = document.querySelector(`a[data-framer-name="${slotName}"]`);
@@ -330,7 +368,7 @@
   function updateCards() {
     rafPending = false;
     ensureExtraCards();
-    const anchors = document.querySelectorAll('a[data-framer-name="cvent"], a[data-framer-name="stardog"], a[data-framer-name="snoozefest"], a[data-framer-name="dishcovery"], a[data-framer-name="sonddar"], a[data-framer-name="frotaviva"]');
+    const anchors = document.querySelectorAll('a[data-framer-name="cvent"], a[data-framer-name="stardog"], a[data-framer-name="snoozefest"], a[data-framer-name="dishcovery"], a[data-framer-name="sonddar"], a[data-framer-name="frotaviva"], a[data-framer-name="auditor-seo"]');
     anchors.forEach(a => {
       const slot = a.getAttribute('data-framer-name');
       const project = bySlot.get(slot);
