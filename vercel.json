@@ -66,6 +66,10 @@
     {
       "source": "/sonddar",
       "destination": "/sonddar.html"
+    },
+    {
+      "source": "/frotaviva",
+      "destination": "/frotaviva.html"
     }
   ]
 }
