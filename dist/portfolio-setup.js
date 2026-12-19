@@ -67,6 +67,20 @@
       video: null,
       poster: '/assets/projects/sonddar-cover.webp',
       posterPos: 'center top'
+    },
+    {
+      slot: 'frotaviva',
+      href: '/frotaviva',
+      badge: 'Painel de rastreamento · Vue 3 + TypeScript',
+      badgeBg: '#0087CD',
+      highlightBg: 'rgba(0, 135, 205, 0.15)',
+      title: 'FrotaViva',
+      highlight: 'Telemetria e Rastreamento Veicular no DF',
+      role: 'Desenvolvedor Front-End · Portfólio',
+      note: '・24 veículos sobre vias reais do DF · 24 testes',
+      video: null,
+      poster: '/assets/projects/frotaviva-cover.webp',
+      posterPos: 'center top'
     }
   ];
 
@@ -95,7 +109,7 @@
     : null;
 
   // Intercept before Framer React handles clicks so standalone HTML routes load directly.
-  const standaloneRouteRe = /^\/(about|smarteye|muralha-paulista|skyviewer|cozybed|vertice-agro|sonddar|playground|habilidades)\/?$/;
+  const standaloneRouteRe = /^\/(about|smarteye|muralha-paulista|skyviewer|cozybed|vertice-agro|sonddar|frotaviva|playground|habilidades)\/?$/;
   window.addEventListener('click', event => {
     const link = event.target instanceof Element ? event.target.closest('a') : null;
     if (!link) return;
@@ -131,10 +145,11 @@
     const badge = card.querySelector('.framer-1wfgy2p h6, .framer-1vpehe2 h6, .framer-dd6atx h6');
     if (badge) {
       if (badge.textContent.trim() !== p.badge) badge.textContent = p.badge;
-      const badgePill = badge.closest('.framer-1wfgy2p, .framer-1vpehe2');
-      if (badgePill && badgePill.style.getPropertyValue('background-color') !== p.badgeBg) {
-        badgePill.style.setProperty('background-color', p.badgeBg, 'important');
-      }
+      card.querySelectorAll('.framer-1wfgy2p, .framer-1vpehe2').forEach((badgePill) => {
+        if (badgePill.style.getPropertyValue('background-color') !== p.badgeBg) {
+          badgePill.style.setProperty('background-color', p.badgeBg, 'important');
+        }
+      });
     }
 
     const h2 = card.querySelector('h2');
@@ -215,7 +230,6 @@
         vid.style.backgroundSize = 'cover';
         vid.style.backgroundPosition = p.posterPos || 'center center';
         vid.style.backgroundRepeat = 'no-repeat';
-        const expectedPoster = new URL(p.poster, location.origin).href;
         const expectedBg = `url("${p.poster}")`;
         const applyCover = () => {
           if (vid.hasAttribute('src')) {
@@ -223,10 +237,10 @@
             vid.removeAttribute('src');
             vid.load();
           }
-          if (vid.poster !== expectedPoster) {
-            vid.poster = p.poster;
+          if (vid.getAttribute('poster') !== p.poster) {
+            vid.setAttribute('poster', p.poster);
           }
-          if (vid.style.backgroundImage !== expectedBg) {
+          if (!vid.style.backgroundImage.includes(p.poster)) {
             vid.style.backgroundImage = expectedBg;
             vid.style.backgroundSize = 'cover';
             vid.style.backgroundPosition = p.posterPos || 'center center';
@@ -234,11 +248,16 @@
           }
         };
         applyCover();
-        // Keep the real cover locked even if Framer React re-renders <video> on scroll/hover.
+        // Keep the real cover locked even if Framer React re-renders <video> on scroll/hover (bounded to avoid loops).
         if (!vid.dataset.mfPosterLocked) {
           vid.dataset.mfPosterLocked = '1';
+          let lockFixes = 0;
           const observeOpts = { attributes: true, attributeFilter: ['poster', 'style', 'src'] };
           const lockObserver = new MutationObserver(() => {
+            if (++lockFixes > 12) {
+              lockObserver.disconnect();
+              return;
+            }
             lockObserver.disconnect();
             applyCover();
             lockObserver.observe(vid, observeOpts);
@@ -250,30 +269,68 @@
   }
 
 
-  // Sonddar card: the Framer home has 4 project slots, so clone the last
-  // card's container and re-skin it with the Sonddar project data.
-  function injectSonddarCard() {
-    if (document.querySelector('a[data-framer-name="sonddar"]')) return;
-    const ref = document.querySelector('a[data-framer-name="dishcovery"]');
-    if (!ref) return;
-    const container = ref.closest('.framer-1b99l1z-container') || ref.parentElement;
-    if (!container || !container.parentElement) return;
-    const clone = container.cloneNode(true);
-    clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
-    clone.querySelectorAll('[data-mf-poster-locked]').forEach(el => el.removeAttribute('data-mf-poster-locked'));
-    const a = clone.querySelector('a[data-framer-name="dishcovery"]') || clone;
-    a.setAttribute('data-framer-name', 'sonddar');
+  function prepareClonedCard(root, slotName) {
+    const a = root.matches && root.matches('a[data-framer-name]') ? root : root.querySelector('a[data-framer-name]');
+    if (!a) return;
+    a.setAttribute('data-framer-name', slotName);
     a.removeAttribute('data-mf-applied');
     const h2 = a.querySelector('h2');
     if (h2) delete h2.dataset.mfTitle;
-    container.after(clone);
+  }
+
+  // Inject extra portfolio cards (Sonddar, FrotaViva) without squeezing existing 2-up rows.
+  function ensureExtraCards() {
+    const needSlots = ['sonddar', 'frotaviva'];
+    if (needSlots.every((s) => document.querySelector(`a[data-framer-name="${s}"]`))) return;
+
+    const dishAnchor = document.querySelector('a[data-framer-name="dishcovery"]');
+    const refAnchor = dishAnchor || document.querySelector('a[data-framer-name="snoozefest"]');
+    if (!refAnchor) return;
+
+    const cardWrap = refAnchor.closest('.framer-1b99l1z-container') || refAnchor.parentElement;
+    const row = cardWrap && cardWrap.parentElement;
+    if (!cardWrap || !row || !row.parentElement) return;
+
+    const rowDir = window.getComputedStyle(row).flexDirection;
+    if (rowDir === 'row' && dishAnchor) {
+      if (row.parentElement.querySelector('[data-mf-extra-row="1"]')) return;
+      const clonedRow = row.cloneNode(true);
+      clonedRow.dataset.mfExtraRow = '1';
+      clonedRow.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+      clonedRow.querySelectorAll('[data-mf-poster-locked]').forEach((el) => el.removeAttribute('data-mf-poster-locked'));
+      const slotAnchors = Array.from(clonedRow.querySelectorAll('a[data-framer-name]'));
+      if (slotAnchors[0]) prepareClonedCard(slotAnchors[0], 'sonddar');
+      if (slotAnchors[1]) prepareClonedCard(slotAnchors[1], 'frotaviva');
+      for (let i = 2; i < slotAnchors.length; i++) {
+        slotAnchors[i].parentElement?.remove();
+      }
+      row.after(clonedRow);
+      return;
+    }
+
+    // Stacked column layout (mobile): append missing cards vertically after refAnchor's wrapper.
+    const mobileSlots = dishAnchor ? ['sonddar', 'frotaviva'] : ['dishcovery', 'sonddar', 'frotaviva'];
+    let insertAfter = cardWrap;
+    for (const slotName of mobileSlots) {
+      const existing = document.querySelector(`a[data-framer-name="${slotName}"]`);
+      if (existing) {
+        insertAfter = existing.parentElement || insertAfter;
+        continue;
+      }
+      const clone = cardWrap.cloneNode(true);
+      clone.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+      clone.querySelectorAll('[data-mf-poster-locked]').forEach((el) => el.removeAttribute('data-mf-poster-locked'));
+      prepareClonedCard(clone, slotName);
+      insertAfter.after(clone);
+      insertAfter = clone;
+    }
   }
 
   let rafPending = false;
   function updateCards() {
     rafPending = false;
-    injectSonddarCard();
-    const anchors = document.querySelectorAll('a[data-framer-name="cvent"], a[data-framer-name="stardog"], a[data-framer-name="snoozefest"], a[data-framer-name="dishcovery"], a[data-framer-name="sonddar"]');
+    ensureExtraCards();
+    const anchors = document.querySelectorAll('a[data-framer-name="cvent"], a[data-framer-name="stardog"], a[data-framer-name="snoozefest"], a[data-framer-name="dishcovery"], a[data-framer-name="sonddar"], a[data-framer-name="frotaviva"]');
     anchors.forEach(a => {
       const slot = a.getAttribute('data-framer-name');
       const project = bySlot.get(slot);
