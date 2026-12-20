@@ -190,6 +190,28 @@
         h2.innerHTML = `${p.title}<br class="framer-text"><mark class="framer-text" style="--framer-text-background-color:${p.highlightBg};background-color:${p.highlightBg} !important"><span class="framer-text" style="--framer-text-color:${p.badgeBg};color:${p.badgeBg} !important">${p.highlight}</span></mark>`;
         h2.dataset.mfTitle = p.href;
       }
+      // Título + nota dividem uma linha flex: a nota é flex 0 0 auto com a
+      // largura do texto sem quebra, então uma nota longa (ex.: Herisca,
+      // 302px) espremia a coluna do título (flex 1 0 0) até ~1px no mobile,
+      // renderizando uma letra por linha. Dar base mínima ao título,
+      // permitir wrap da linha e shrink/quebra da nota mantém o título
+      // horizontal; no desktop nada muda (título+nota já cabem na linha).
+      const titleCol = h2Container && h2Container.parentElement;
+      const titleRow = titleCol && titleCol.parentElement;
+      if (titleCol && titleRow) {
+        titleRow.style.setProperty('flex-wrap', 'wrap', 'important');
+        titleCol.style.setProperty('flex', '1 1 240px', 'important');
+        titleCol.style.setProperty('min-width', '0', 'important');
+        Array.from(titleRow.children).forEach((sibling) => {
+          if (sibling === titleCol) return;
+          sibling.style.setProperty('flex', '0 1 auto', 'important');
+          sibling.style.setProperty('min-width', '0', 'important');
+          sibling.style.setProperty('max-width', '100%', 'important');
+          sibling.querySelectorAll('h6').forEach((note) => {
+            note.style.setProperty('overflow-wrap', 'break-word', 'important');
+          });
+        });
+      }
     }
 
     const h6s = card.querySelectorAll('h6');
