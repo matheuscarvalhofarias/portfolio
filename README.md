@@ -10,7 +10,6 @@ Portfólio pessoal de **Matheus Farias** — Desenvolvedor Front-End Júnior (Vu
 
 - **SmartEye · Muralha Paulista (PMSP)** — Videomonitoramento tático e reconhecimento facial desenvolvidos na HEX360 (`/smarteye`)
 - **Skyviewer** — Plataforma de geointeligência 3D e monitoramento territorial (`/skyviewer`)
-- **Cozybed** — E-commerce e customizador 3D em tema Shopify customizado (`/cozybed`)
 - **Vértice Agro** — Consulta fundiária (CPF/CNPJ/CAR/NIRF), dossiê com Agrocheck, mapa Mapbox com camadas do CAR e esteira de contratos e CPRs (`/vertice-agro`)
 
 ## Estrutura
