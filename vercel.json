@@ -74,6 +74,10 @@
     {
       "source": "/auditor-seo",
       "destination": "/auditor-seo.html"
+    },
+    {
+      "source": "/herisca",
+      "destination": "/herisca.html"
     }
   ]
 }
