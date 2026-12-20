@@ -29,19 +29,6 @@
     },
     {
       slot: 'snoozefest',
-      href: '/cozybed',
-      badge: 'E-commerce & Brand Experience',
-      badgeBg: '#e05a1b',
-      highlightBg: 'rgba(224, 90, 27, 0.15)',
-      title: 'Cozybed · Loja Virtual Imersiva',
-      highlight: 'e Customizador 3D de Roupa de Cama',
-      role: 'Desenvolvedor Front-End @ Cozybed',
-      note: '・Tema Shopify Customizado',
-      video: '/assets/projects/cozybed.mp4',
-      poster: '/assets/projects/cozybed.webp'
-    },
-    {
-      slot: 'dishcovery',
       href: '/vertice-agro',
       badge: 'AgTech & Crédito Rural',
       badgeBg: '#0d8a4e',
@@ -55,7 +42,7 @@
       posterPos: 'center top'
     },
     {
-      slot: 'sonddar',
+      slot: 'dishcovery',
       href: '/sonddar',
       badge: 'Rastreamento & Performance',
       badgeBg: '#0087CD',
@@ -123,7 +110,7 @@
     : null;
 
   // Intercept before Framer React handles clicks so standalone HTML routes load directly.
-  const standaloneRouteRe = /^\/(about|smarteye|muralha-paulista|skyviewer|cozybed|vertice-agro|sonddar|auditor-seo|herisca|playground|habilidades)\/?$/;
+  const standaloneRouteRe = /^\/(about|smarteye|muralha-paulista|skyviewer|vertice-agro|sonddar|auditor-seo|herisca|playground|habilidades)\/?$/;
   window.addEventListener('click', event => {
     const link = event.target instanceof Element ? event.target.closest('a') : null;
     if (!link) return;
@@ -314,9 +301,9 @@
     if (h2) delete h2.dataset.mfTitle;
   }
 
-  // Inject extra portfolio cards (Sonddar, Auditor de Site, Herisca) without squeezing existing 2-up rows.
+  // Inject extra portfolio cards (Auditor de Site, Herisca) without squeezing existing 2-up rows.
   function ensureExtraCards() {
-    const needSlots = ['sonddar', 'auditor-seo', 'herisca'];
+    const needSlots = ['auditor-seo', 'herisca'];
     if (needSlots.every((s) => document.querySelector(`a[data-framer-name="${s}"]`))) return;
 
     const dishAnchor = document.querySelector('a[data-framer-name="dishcovery"]');
@@ -330,8 +317,7 @@
     const rowDir = window.getComputedStyle(row).flexDirection;
     if (rowDir === 'row' && dishAnchor) {
       const extraRows = [
-        { key: '1', slots: ['sonddar', 'auditor-seo'] },
-        { key: '2', slots: ['herisca'] },
+        { key: '1', slots: ['auditor-seo', 'herisca'] },
       ];
       let insertAfterRow = row;
       for (const spec of extraRows) {
@@ -368,8 +354,8 @@
 
     // Stacked column layout (mobile): append missing cards vertically after refAnchor's wrapper.
     const mobileSlots = dishAnchor
-      ? ['sonddar', 'auditor-seo', 'herisca']
-      : ['dishcovery', 'sonddar', 'auditor-seo', 'herisca'];
+      ? ['auditor-seo', 'herisca']
+      : ['dishcovery', 'auditor-seo', 'herisca'];
     let insertAfter = cardWrap;
     for (const slotName of mobileSlots) {
       const existing = document.querySelector(`a[data-framer-name="${slotName}"]`);
@@ -390,7 +376,7 @@
   function updateCards() {
     rafPending = false;
     ensureExtraCards();
-    const anchors = document.querySelectorAll('a[data-framer-name="cvent"], a[data-framer-name="stardog"], a[data-framer-name="snoozefest"], a[data-framer-name="dishcovery"], a[data-framer-name="sonddar"], a[data-framer-name="auditor-seo"], a[data-framer-name="herisca"]');
+    const anchors = document.querySelectorAll('a[data-framer-name="cvent"], a[data-framer-name="stardog"], a[data-framer-name="snoozefest"], a[data-framer-name="dishcovery"], a[data-framer-name="auditor-seo"], a[data-framer-name="herisca"]');
     anchors.forEach(a => {
       const slot = a.getAttribute('data-framer-name');
       const project = bySlot.get(slot);
