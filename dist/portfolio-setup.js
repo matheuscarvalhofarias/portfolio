@@ -17,12 +17,12 @@
     {
       slot: 'stardog',
       href: '/skyviewer',
-      badge: 'Geoint & Inteligência 3D',
+      badge: 'Relayout UX · novas telas e style guide',
       badgeBg: '#4c23d8',
       highlightBg: 'rgba(76, 35, 216, 0.15)',
-      title: 'Skyviewer · Monitoramento Territorial',
-      highlight: 'com Mapbox 3D e Análise Espacial',
-      role: 'Desenvolvedor Front-End @ HEX360',
+      title: 'Skyviewer · Relayout de Interface (UX)',
+      highlight: 'Novas telas, style guide e novas features',
+      role: 'UX na HEX360 — relayout da plataforma existente',
       note: '・Entregue em produção',
       video: '/assets/projects/skyviewer.mp4',
       poster: '/assets/projects/skyviewer.webp'
@@ -146,10 +146,14 @@
     const badge = card.querySelector('.framer-1wfgy2p h6, .framer-1vpehe2 h6, .framer-dd6atx h6');
     if (badge) {
       if (badge.textContent.trim() !== p.badge) badge.textContent = p.badge;
-      card.querySelectorAll('.framer-1wfgy2p, .framer-1vpehe2').forEach((badgePill) => {
+      card.querySelectorAll('.framer-1wfgy2p').forEach((badgePill) => {
         if (badgePill.style.getPropertyValue('background-color') !== p.badgeBg) {
           badgePill.style.setProperty('background-color', p.badgeBg, 'important');
         }
+      });
+      card.querySelectorAll('.framer-1vpehe2, .framer-1vpehe2 h6').forEach((badgeInner) => {
+        badgeInner.style.setProperty('background-color', 'transparent', 'important');
+        badgeInner.style.setProperty('background-image', 'none', 'important');
       });
     }
 
@@ -160,7 +164,7 @@
         h2Container.style.setProperty('--extracted-dpk8ag', p.badgeBg);
       }
       if (h2.dataset.mfTitle !== p.href) {
-        h2.innerHTML = `${p.title}<br class="framer-text"><mark class="framer-text" style="--framer-text-background-color:${p.highlightBg};background-color:${p.highlightBg} !important"><span class="framer-text" style="--framer-text-color:${p.badgeBg};color:${p.badgeBg} !important">${p.highlight}</span></mark>`;
+        h2.innerHTML = `${p.title}<br class="framer-text"><span class="framer-text" style="background-color:transparent !important;color:inherit !important">${p.highlight}</span>`;
         h2.dataset.mfTitle = p.href;
       }
       // Título + nota dividem uma linha flex: a nota é flex 0 0 auto com a
@@ -191,7 +195,7 @@
     h6s.forEach(h6 => {
       if ((badge && h6 === badge) || h6.closest('.framer-dd6atx, .framer-1wfgy2p, .framer-1vpehe2')) return;
       const text = h6.textContent.trim();
-      if (text.includes('@') || text.includes('Designer') || text.includes('Desenvolvedor') || text.includes('Intern') || text.includes('Researcher') || text.includes('Developer')) {
+      if (text.includes('@') || text.includes('Designer') || text.includes('Desenvolvedor') || text.includes('Intern') || text.includes('Researcher') || text.includes('Developer') || text.includes('UX na HEX360') || text.includes('relayout da plataforma')) {
         if (text !== p.role) h6.textContent = p.role;
         if (h6.style.getPropertyValue('--framer-text-color') !== p.badgeBg) {
           h6.style.setProperty('--framer-text-color', p.badgeBg);
