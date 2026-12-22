@@ -685,7 +685,6 @@ a[href*="doodle-wall"],
 }
 
 .mf-press-card:hover {
-  transform: translateY(-2px);
   border-color: rgba(231, 112, 43, 0.35);
   box-shadow: 0 4px 10px rgb(15 23 42 / 0.06), 0 16px 32px -14px rgb(15 23 42 / 0.14);
 }
@@ -709,9 +708,6 @@ a[href*="doodle-wall"],
   transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.mf-press-card:hover .mf-press-thumb img {
-  transform: scale(1.04);
-}
 
 .mf-press-play {
   position: absolute;
@@ -734,7 +730,6 @@ a[href*="doodle-wall"],
 
 .mf-press-card:hover .mf-press-play {
   background: #e7702b;
-  transform: scale(1.06);
 }
 
 .mf-press-card-body {
@@ -899,4 +894,22 @@ a[data-framer-name] .framer-1vpehe2 h6,
 a[data-framer-name]:hover .framer-1vpehe2 h6 {
   background-color: transparent !important;
   background-image: none !important;
+}
+
+
+/* 2026-12-22: sem shrink/scale nos cards no hover */
+a[data-framer-name],
+a[data-framer-name]:hover,
+a[data-framer-name]:active,
+a[data-framer-name] .framer-15d8u3o,
+a[data-framer-name]:hover .framer-15d8u3o,
+a[data-framer-name] .framer-1cag6zr,
+a[data-framer-name]:hover .framer-1cag6zr,
+a[data-framer-name]:hover video {
+  transform: none !important;
+}
+.mf-press-card:hover,
+.mf-press-card:hover .mf-press-thumb img,
+.mf-press-card:hover .mf-press-play {
+  transform: none !important;
 }

@@ -379,6 +379,7 @@
   let rafPending = false;
   function updateCards() {
     rafPending = false;
+    observer.disconnect();
     ensureExtraCards();
     const anchors = document.querySelectorAll('a[data-framer-name="cvent"], a[data-framer-name="stardog"], a[data-framer-name="snoozefest"], a[data-framer-name="dishcovery"], a[data-framer-name="auditor-seo"], a[data-framer-name="herisca"]');
     anchors.forEach(a => {
@@ -386,6 +387,7 @@
       const project = bySlot.get(slot);
       if (project) applyProject(a, project);
     });
+    observer.observe(document.body || document.documentElement, { childList: true, subtree: true, characterData: true });
   }
 
   function scheduleUpdate() {
@@ -401,12 +403,12 @@
   }
 
   const observer = new MutationObserver(scheduleUpdate);
-  observer.observe(document.body || document.documentElement, { childList: true, subtree: true });
-  window.addEventListener('load', () => {
-    scheduleUpdate();
-    // Disconnect subtree observer once Framer hydration has settled to keep main thread idle.
-    setTimeout(() => observer.disconnect(), 2500);
-  });
+  observer.observe(document.body || document.documentElement, { childList: true, subtree: true, characterData: true });
+  window.addEventListener('load', scheduleUpdate);
+  // Framer re-renderiza a pill no hover com o texto da variante; reaplica o mapeamento certo.
+  document.addEventListener('mouseover', (event) => {
+    if (event.target instanceof Element && event.target.closest('a[data-framer-name]')) scheduleUpdate();
+  }, { passive: true });
   window.addEventListener('resize', scheduleUpdate, { passive: true });
   window.addEventListener('pageshow', scheduleUpdate);
 
