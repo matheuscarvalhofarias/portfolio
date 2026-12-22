@@ -874,3 +874,10 @@ a[data-framer-name="receipt"],
 }
 .mf-proof-text strong { color: #e7702b; }
 .mf-proof-text a { color: #14171c; font-weight: 700; text-underline-offset: 3px; }
+
+/* 2026-12-22: seleção normal e sem azul de link vazando nos cards */
+::selection { background: rgba(231, 112, 43, 0.28); color: inherit; }
+::-moz-selection { background: rgba(231, 112, 43, 0.28); color: inherit; }
+a[href^="./"] h2,
+a[href^="./"] h2 .framer-text { color: inherit; }
+a[href^="./"] h2 mark .framer-text { color: #c85212 !important; }
