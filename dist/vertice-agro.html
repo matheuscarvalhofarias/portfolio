@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vértice Agro · Matheus Farias</title>
-  <meta name="description" content="Plataforma de inteligência fundiária e análise de crédito rural: consulta por CPF, CNPJ, CAR ou NIRF, Score de Risco em 5 dimensões, Agrocheck, mapa Mapbox com camadas do CAR, produtores e esteira de propostas e CPRs.">
+  <meta name="description" content="Inteligência fundiária com dados públicos reais: React e TypeScript, 1.752 parcelas certificadas do SIGEF/INCRA, camadas GeoServer, INPE, lista suja do MTE, Mapbox com focos de queimada do INPE.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,245 +33,91 @@
   </nav>
   <main id="case-content">
     <section class="project-frame" aria-labelledby="project-title">
-      <span class="frame-label">AgTech / Crédito Rural &amp; Inteligência Fundiária / Vértice Agro</span>
+      <span class="frame-label">AgTech / Inteligência Fundiária / Dados Públicos</span>
       <header class="project-header">
         <h1 class="project-title" id="project-title">Vértice Agro</h1>
-        <p class="project-sub"><span>Plataforma de consulta fundiária e análise de crédito rural — da busca por CPF, CNPJ, CAR ou NIRF ao dossiê com Agrocheck, mapa Mapbox e esteira de contratos e CPRs.</span></p>
+        <p class="project-sub"><span>Inteligência fundiária com dados públicos reais — React 19 · TypeScript · Vite · Tailwind CSS · Mapbox GL.</span></p>
       </header>
       <div class="meta-grid">
-        <div class="meta-item">
-          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"/></svg>Minha função</span>
-          <strong>Product Design &amp; Front-End</strong>
-          <small>Fluxos, UI, mapas e interface web</small>
-        </div>
-        <div class="meta-item">
-          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Período</span>
-          <strong>2026</strong>
-          <small>TecnologyX Agro</small>
-        </div>
-        <div class="meta-item">
-          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>Cliente / Produto</span>
-          <strong>Vértice Agro</strong>
-          <small>Gestão integrada de crédito rural</small>
-        </div>
-        <div class="meta-item">
-          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6 6-2Z"/></svg>Foco</span>
-          <strong>Dossiê, CAR &amp; CPRs</strong>
-          <small>Agrocheck, Mapbox e originação</small>
-        </div>
+        <div class="meta-item"><span>Minha função</span><strong>Front-End &amp; UI/UX</strong><small>Reconstrução, dados, mapa e mobile</small></div>
+        <div class="meta-item"><span>Período</span><strong>2026</strong><small>Projeto pessoal de portfólio</small></div>
+        <div class="meta-item"><span>Produto</span><strong>Vértice Agro</strong><small>Versão minha de um produto em que trabalhei</small></div>
+        <div class="meta-item"><span>Foco</span><strong>Dados reais no mapa</strong><small>SIGEF/INCRA, GeoServer, INPE e MTE</small></div>
       </div>
       <figure class="media-card">
-        <div class="browser-bar">
-          <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
-          <span>TecnologyX Agro · #home — Início e Consultas Recentes</span>
-          <a class="browser-bar-action" href="https://matheuscarvalhofarias.github.io/vertice-agro/#login" target="_blank" rel="noopener noreferrer">Abrir plataforma ↗</a>
-        </div>
-        <img
-          src="/assets/projects/vertice-agro-v2-home.webp"
-          alt="Tela inicial do Vértice Agro com ticker de safras ao vivo, chamada para consulta por CPF, CNPJ, CAR ou NIRF e painel de consultas recentes de propriedades e contatos"
-          width="1440"
-          height="900"
-          fetchpriority="high"
-          decoding="async"
-        >
-        <figcaption>Tela inicial (#home): ticker de cotações de safras ao vivo no topo, ponto de entrada para consulta de imóveis rurais por CPF, CNPJ, CAR ou NIRF e lista filtrável de consultas recentes.</figcaption>
+        <div class="browser-bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>Vértice Agro · Home e propriedades reais</span><a class="browser-bar-action" href="https://matheuscarvalhofarias.github.io/vertice-agro/" target="_blank" rel="noopener noreferrer">Abrir plataforma ↗</a></div>
+        <img src="/assets/projects/vertice-agro-v3-home.webp" alt="Tela inicial atual do Vértice Agro em tema preto, com consultas recentes de demonstração e propriedades reais do SIGEF" width="1440" height="900" fetchpriority="high" decoding="async">
+        <figcaption>Home atual: consultas recentes de demonstração e propriedades reais certificadas do SIGEF/INCRA clicáveis.</figcaption>
       </figure>
     </section>
 
     <section class="case-summary" aria-labelledby="summary-title">
       <h2 class="section-label" id="summary-title">O projeto em resumo</h2>
       <div class="summary-grid">
-        <article class="summary-card">
-          <h3>O desafio</h3>
-          <p>Unificar consulta fundiária (CPF, CNPJ, CAR e NIRF), checagem jurídica e ambiental (Agrocheck), mapa georreferenciado e esteira de crédito rural em uma só interface.</p>
-        </article>
-        <article class="summary-card">
-          <h3>O que fiz</h3>
-          <p>Estruturei toda a experiência e a interface — do login com tema claro/escuro ao dossiê em 7 abas integrado ao mapa Mapbox, carteira de produtores e gestão de propostas e CPRs.</p>
-        </article>
-        <article class="summary-card">
-          <h3>A entrega</h3>
-          <p>Plataforma web completa cobrindo todo o fluxo do analista: consulta de imóvel rural, dossiê geoespacial e socioambiental, análise de crédito e formalização de contratos.</p>
-        </article>
+        <article class="summary-card"><h3>O desafio</h3><p>Reconstruir minha POC de análise fundiária mantendo o layout original, mas trocando a base estática por uma aplicação React + TypeScript ligada a dados públicos reais.</p></article>
+        <article class="summary-card"><h3>O que fiz</h3><p>Liguei 1.752 parcelas certificadas do SIGEF/INCRA de São Desidério/BA, camadas GeoServer, clima, queimadas e checagens socioambientais, com experiência mobile completa.</p></article>
+        <article class="summary-card"><h3>A entrega</h3><p>Produto demonstrável no navegador, com polígonos e focos de queimada no Mapbox, dossiê, relatório em PDF da área visível do mapa e 21/21 testes.</p></article>
       </div>
     </section>
 
-    <nav class="cs-toc" aria-label="Seções do case">
-      <a href="#contexto">Contexto</a>
-      <a href="#desafio">Desafio</a>
-      <a href="#solucao">Fluxo e telas</a>
-      <a href="#resultado">Entrega</a>
-    </nav>
+    <nav class="cs-toc" aria-label="Seções do case"><a href="#contexto">Contexto</a><a href="#desafio">Desafio</a><a href="#solucao">Dados e telas</a><a href="#resultado">Entrega</a></nav>
 
     <section class="cs-chapter" id="contexto">
       <p class="cs-kicker">CONTEXTO</p>
-      <h2>Inteligência fundiária e análise de crédito rural no mesmo ambiente.</h2>
-      <p class="cs-lead">O Vértice Agro (TecnologyX — Tecnologia, Dados e Automação) concentra a rotina de análise e originação de crédito no campo. Em uma mesma interface com ticker de cotações de safras ao vivo (Milho, Feijão, Arroz, Soja, Trigo, Café, Algodão e Cana) e alternância de tema claro/escuro, o analista consulta qualquer imóvel rural, audita riscos socioambientais no Agrocheck, confere os polígonos no mapa e conduz propostas até a formalização.</p>
-      <div class="cs-stats" aria-label="Estrutura da plataforma">
-        <div><strong>7 abas</strong><span>no dossiê completo sincronizado ao mapa Mapbox</span></div>
-        <div><strong>5 dimensões</strong><span>no Score de Risco (Propriedade, Produtividade, Bancário, Legal e Patrimonial)</span></div>
-        <div><strong>9 frentes</strong><span>de auditoria jurídica e ambiental no Agrocheck</span></div>
+      <h2>Uma POC reconstruída como aplicação, sem apagar o layout que já funcionava.</h2>
+      <p class="cs-lead">O Vértice Agro é minha versão de um produto em que trabalhei. Reconstruí a POC em React + TypeScript e liguei dados públicos reais: parcelas certificadas do SIGEF/INCRA clicáveis, com polígonos no mapa, camadas GeoServer públicas, clima, queimadas e checagens socioambientais.</p>
+      <div class="cs-stats" aria-label="Dados verificáveis do projeto">
+        <div><strong>1.752</strong><span>parcelas certificadas do SIGEF/INCRA em São Desidério/BA</span></div>
+        <div><strong>503</strong><span>empregadores na lista suja real do MTE consultada pelo Agrocheck</span></div>
+        <div><strong>21/21</strong><span>testes automatizados passando</span></div>
       </div>
-      <div class="cs-scope">
-        <h3>Minha contribuição</h3>
-        <p>Atuei no Product Design e no desenvolvimento da interface web, definindo a arquitetura de informação, os componentes de análise de risco, a convivência entre dossiê tabular e mapa interativo Mapbox com camadas de CAR (Reserva Legal, APP Hídrica, Área Produtiva e Zero Embargos) e a esteira de Contatos, Contratos e CPRs.</p>
-      </div>
+      <div class="cs-scope"><h3>Minha contribuição</h3><p>Reconstrução front-end, integração das fontes públicas, desenho da experiência do mapa e do dossiê, adaptação mobile, testes e fluxo de publicação com preview automático da branch develop.</p></div>
     </section>
 
     <section class="cs-chapter" id="desafio">
       <p class="cs-kicker">O DESAFIO</p>
-      <h2>Cruzar dados cadastrais, jurídicos, ambientais e financeiros sem perder contexto geográfico.</h2>
-      <p class="cs-lead">Analisar um produtor rural exige verificar dezenas de fontes distintas: regularidade do CAR, histórico de desmatamento, embargos, processos judiciais, dívida ativa, capacidade de receita e garantias vinculadas. O desafio foi manter o mapa sempre presente enquanto o analista percorre cada dimensão do dossiê.</p>
+      <h2>Mostrar dado real sem transformar a interface numa sopa de pontos.</h2>
+      <p class="cs-lead">Parcelas, focos de queimada e camadas ambientais disputam o mesmo mapa. O trabalho foi organizar densidade, carregamento e leitura para o analista continuar entendendo o território em qualquer zoom.</p>
       <div class="cs-tensions">
-        <article>
-          <h3>Entrada direta por múltiplos identificadores</h3>
-          <p>Permitir iniciar uma consulta por nome do produtor, CPF, CNPJ, CAR ou NIRF com retorno imediato ao dossiê e histórico de consultas recentes sempre acessível.</p>
-        </article>
-        <article>
-          <h3>Dossiê denso em tela dividida com o mapa</h3>
-          <p>Organizar Visão Geral, Dados Cadastrais, Agrocheck, Propriedades, Arquivos, Análise de Crédito e Histórico à esquerda, mantendo o mapa Mapbox ativo à direita.</p>
-        </article>
-        <article>
-          <h3>Da originação à formalização de CPRs</h3>
-          <p>Acompanhar produtores, área monitorada, limites aprovados, propostas e operações convertidas também em sacas de soja e milho sem sair da plataforma.</p>
-        </article>
+        <article><h3>Queimadas no mapa</h3><p>Focos de calor do INPE plotados no raio da consulta, com satélite, horário e distância de cada foco.</p></article>
+        <article><h3>Fontes públicas heterogêneas</h3><p>SIGEF/INCRA, GeoServer, INPE, MTE, NASA POWER e clima precisaram entrar com origem identificável e comportamento previsível quando uma fonte demora.</p></article>
+        <article><h3>Relatório fiel à tela</h3><p>O PDF usa a imagem da área visível atual do mapa e legenda só das camadas ativas, cada uma com a cor real da camada.</p></article>
       </div>
-      <div class="cs-principle">
-        <span>PRINCÍPIO DE DESIGN</span>
-        <p>O mapa permanece fixo como referência territorial enquanto as abas do dossiê aprofundam risco, conformidade ambiental e capacidade de crédito.</p>
-      </div>
+      <div class="cs-principle"><span>PRINCÍPIO</span><p>Dado real precisa ser verificável no site e no repositório; o que é demonstração fica dito como demonstração.</p></div>
     </section>
 
     <section class="cs-chapter" id="solucao">
-      <p class="cs-kicker">FLUXO E TELAS REAIS</p>
-      <h2>Do login à formalização da proposta, tela a tela.</h2>
-      <p class="cs-lead">Cada etapa do fluxo foi desenhada para reduzir cliques entre a consulta do imóvel rural, a validação socioambiental e a decisão de crédito.</p>
-      <ol class="cs-flow">
-        <li>Consultar por CPF, CNPJ, CAR ou NIRF</li>
-        <li>Auditar dossiê, Agrocheck e mapa CAR</li>
-        <li>Gerir produtores, contratos e CPRs</li>
-      </ol>
+      <p class="cs-kicker">DADOS E TELAS REAIS</p>
+      <h2>Do território ao dossiê, com a fonte de cada dado à vista.</h2>
+      <p class="cs-lead">Parcelas reais do SIGEF/INCRA têm busca por nome e polígonos no Mapbox. As camadas GeoServer públicas incluem terras indígenas, unidades de conservação, desmatamento DETER e PRODES, embargos, hidrografia, processos minerários ANM, rodovias DNIT, autos de infração e cavidades ICMBio.</p>
+      <ol class="cs-flow"><li>Encontrar a parcela real</li><li>Cruzar camadas e queimadas</li><li>Exportar o dossiê em PDF</li></ol>
 
-      <figure class="cs-showcase">
-        <a href="/assets/projects/vertice-agro-v2-login.webp" target="_blank" rel="noopener noreferrer" aria-label="Ampliar tela de Login">
-          <img loading="lazy" decoding="async" src="/assets/projects/vertice-agro-v2-login.webp" alt="Tela de login da TecnologyX Agro com formulário à esquerda e mosaico fotográfico do agronegócio à direita" width="1440" height="900">
-        </a>
-        <figcaption><strong>01 · Login (#login):</strong> acesso direto com identidade TecnologyX (Tecnologia · Dados · Automação), mosaico visual do agronegócio e botão de alternância entre tema claro e escuro.</figcaption>
-      </figure>
-
-      <figure class="cs-showcase">
-        <a href="/assets/projects/vertice-agro-v2-consulta.webp" target="_blank" rel="noopener noreferrer" aria-label="Ampliar modal de Nova Consulta">
-          <img loading="lazy" decoding="async" src="/assets/projects/vertice-agro-v2-consulta.webp" alt="Modal Nova Consulta do Vértice Agro com campo para Nome, CPF, CNPJ, CAR ou NIRF e lista de propriedades" width="1440" height="900">
-        </a>
-        <figcaption><strong>02 · Nova Consulta:</strong> modal focado sobre o início para pesquisar rapidamente por Nome, CPF, CNPJ, CAR ou NIRF e acessar os dados completos do imóvel rural.</figcaption>
-      </figure>
-
-      <figure class="cs-showcase">
-        <a href="/assets/projects/vertice-agro-v2-dossie.webp" target="_blank" rel="noopener noreferrer" aria-label="Ampliar Dossiê Visão Geral">
-          <img loading="lazy" decoding="async" src="/assets/projects/vertice-agro-v2-dossie.webp" alt="Dossiê Visão Geral do Vértice Agro com Resumo do Produtor, Score de Risco em 5 dimensões, painel de Desmatamento e mapa Mapbox com camadas CAR" width="1440" height="900">
-        </a>
-        <figcaption><strong>03 · Dossiê — Visão Geral (#dossier):</strong> resumo do produtor, Score de Risco em 5 dimensões (Propriedade, Produtividade, Bancário, Legal e Patrimonial), indicadores de desmatamento e mapa Mapbox com camadas de CAR (Reserva Legal, APP Hídrica, Área Produtiva e Zero Embargos).</figcaption>
-      </figure>
-
-      <figure class="cs-showcase">
-        <a href="/assets/projects/vertice-agro-v2-agrocheck.webp" target="_blank" rel="noopener noreferrer" aria-label="Ampliar Dossiê Agrocheck">
-          <img loading="lazy" decoding="async" src="/assets/projects/vertice-agro-v2-agrocheck.webp" alt="Aba Agrocheck do Vértice Agro listando processos, dívida ativa, Receita Federal, DAP/CAF, trabalho escravo, infrações ambientais, embargos e quadro societário ao lado do mapa" width="1440" height="900">
-        </a>
-        <figcaption><strong>04 · Dossiê — Agrocheck:</strong> auditoria estruturada em 9 frentes (Processos polo passivo/ativo, Dívida ativa da União, Receita Federal, DAP/CAF, Trabalho escravo, Infrações ambientais, Embargos e Quadro societário) mantendo o mapa visível ao lado.</figcaption>
-      </figure>
-
-      <figure class="cs-showcase">
-        <a href="/assets/projects/vertice-agro-v2-propriedades.webp" target="_blank" rel="noopener noreferrer" aria-label="Ampliar Dossiê Propriedades">
-          <img loading="lazy" decoding="async" src="/assets/projects/vertice-agro-v2-propriedades.webp" alt="Aba Propriedades vinculadas do Vértice Agro mostrando fazendas com CAR ativo, área estimada, cultura e pins numerados no mapa Mapbox" width="1440" height="900">
-        </a>
-        <figcaption><strong>05 · Dossiê — Propriedades vinculadas:</strong> relação das fazendas do produtor com selo de CAR ativo, área estimada, cultura predominante e localização sincronizada aos pins numerados no mapa.</figcaption>
-      </figure>
-
-      <figure class="cs-showcase">
-        <a href="/assets/projects/vertice-agro-v2-credito.webp" target="_blank" rel="noopener noreferrer" aria-label="Ampliar Dossiê Análise de Crédito">
-          <img loading="lazy" decoding="async" src="/assets/projects/vertice-agro-v2-credito.webp" alt="Aba Análise de Crédito do Vértice Agro exibindo receita projetada, limite de referência, classificação, garantia sugerida, finalidade e botão Nova Proposta" width="1440" height="900">
-        </a>
-        <figcaption><strong>06 · Dossiê — Análise de Crédito:</strong> consolidação de receita projetada, limite de referência, classificação de risco, garantia sugerida, finalidade da operação e atalho direto para abrir uma nova proposta.</figcaption>
-      </figure>
-
-      <figure class="cs-showcase">
-        <a href="/assets/projects/vertice-agro-v2-contatos.webp" target="_blank" rel="noopener noreferrer" aria-label="Ampliar tela de Contatos e Produtores Rurais">
-          <img loading="lazy" decoding="async" src="/assets/projects/vertice-agro-v2-contatos.webp" alt="Tela Contatos e Produtores Rurais do Vértice Agro com KPIs da carteira, busca, exportação CSV e tabela de produtores com área monitorada, limite e score de risco" width="1440" height="900">
-        </a>
-        <figcaption><strong>07 · Contatos e Produtores Rurais (#contacts):</strong> visão de carteira com produtores cadastrados, área monitorada, limite global aprovado, volume em contratos, busca instantânea, exportação CSV e abertura direta de cada dossiê.</figcaption>
-      </figure>
-
-      <figure class="cs-showcase">
-        <a href="/assets/projects/vertice-agro-v2-contratos.webp" target="_blank" rel="noopener noreferrer" aria-label="Ampliar tela de Contratos e Propostas de Crédito">
-          <img loading="lazy" decoding="async" src="/assets/projects/vertice-agro-v2-contratos.webp" alt="Tela Contratos e Propostas de Crédito do Vértice Agro com filtros de status, finalidade da operação, valor solicitado em reais e sacas, prazo e análise de proposta" width="1440" height="900">
-        </a>
-        <figcaption><strong>08 · Contratos e Propostas de Crédito (#credit):</strong> esteira de originação à formalização de contratos e CPRs financeiras com filtros por status (Em análise, Aprovadas, Recusadas), valor em reais e equivalente em sacas de soja/milho, prazo e parecer.</figcaption>
-      </figure>
+      <figure class="cs-showcase"><a href="/assets/projects/vertice-agro-v3-mobile.webp" target="_blank" rel="noopener noreferrer" aria-label="Ampliar versão mobile"><img loading="lazy" decoding="async" src="/assets/projects/vertice-agro-v3-mobile.webp" alt="Tela de login mobile atual do Vértice Agro" width="390" height="844"></a><figcaption><strong>01 · Mobile:</strong> navegação inferior fixa, tabelas em cards, dossiê com alternador Dados | Mapa e camadas recolhíveis.</figcaption></figure>
 
       <div class="cs-decisions">
-        <article class="cs-decision">
-          <div><span class="cs-decision-mark" aria-hidden="true">01</span><h3>Layout dividido: dossiê à esquerda, mapa à direita</h3></div>
-          <div>
-            <p>Em todas as 7 abas do dossiê, o painel esquerdo concentra indicadores, checagens e crédito enquanto o mapa Mapbox permanece fixo à direita com alternância de camadas de CAR, satélite/ruas e limites.</p>
-            <p class="cs-rationale">Evita alternar entre janelas ao cruzar regularidade ambiental, área produtiva e limites financeiros do produtor.</p>
-          </div>
-        </article>
-        <article class="cs-decision">
-          <div><span class="cs-decision-mark" aria-hidden="true">02</span><h3>Contexto de mercado contínuo no topo</h3></div>
-          <div>
-            <p>O ticker fixo de cotações de safras ao vivo (Soja, Milho, Café, Feijão, Arroz, Trigo, Algodão e Cana) acompanha o analista em todas as telas, e as propostas exibem o valor solicitado em reais junto ao equivalente em sacas.</p>
-            <p class="cs-rationale">Aproxima a análise de crédito da linguagem real de precificação e garantia do agronegócio brasileiro.</p>
-          </div>
-        </article>
-        <article class="cs-decision">
-          <div><span class="cs-decision-mark" aria-hidden="true">03</span><h3>Modo claro e escuro com navegação compacta</h3></div>
-          <div>
-            <p>A barra lateral fina (Início, Contatos e Produtores, Contratos e Propostas) preserva área útil para mapas e tabelas extensas, com alternância nativa entre tema claro e escuro diretamente no rodapé da barra.</p>
-            <p class="cs-rationale">Adapta a ergonomia visual tanto para escritórios iluminados quanto para longas jornadas de análise.</p>
-          </div>
-        </article>
+        <article class="cs-decision"><div><span class="cs-decision-mark" aria-hidden="true">01</span><h3>Queimadas com histórico e contexto</h3></div><div><p>Além dos focos atuais, o dossiê mostra o histórico de queimadas 2021–2025 por município (INPE) e permite ajustar o raio de busca entre 25, 50, 100 e 200 km.</p><p class="cs-rationale">Foco isolado vira tendência comparável, sem prometer área queimada onde a fonte só registra pixel quente.</p></div></article>
+        <article class="cs-decision"><div><span class="cs-decision-mark" aria-hidden="true">02</span><h3>Clima e safra no mesmo dossiê</h3></div><div><p>Previsão de 7 dias com alerta de geada e chuva forte, chuva de 90 dias comparada ao ano anterior (NASA POWER), alerta de seca por umidade do solo e dólar.</p><p class="cs-rationale">A leitura fundiária ganha contexto de safra sem sair da propriedade analisada.</p></div></article>
+        <article class="cs-decision"><div><span class="cs-decision-mark" aria-hidden="true">03</span><h3>Tema escuro preto, sem scroll horizontal</h3></div><div><p>Tema claro em off-whites e tema escuro preto/zinc estilo shadcn, com scrollbar discreta e layout contido na viewport.</p><p class="cs-rationale">Contraste e densidade de dados sem a interface azul genérica da versão anterior.</p></div></article>
       </div>
 
-      <div class="cs-archive">
-        <div>
-          <p class="cs-kicker">PLATAFORMA PUBLICADA</p>
-          <h3>Navegue pelo fluxo completo do Vértice Agro.</h3>
-          <p>Acesse a plataforma para percorrer o login, busca por CPF/CNPJ/CAR/NIRF, dossiê em 7 abas com Agrocheck e mapa Mapbox, carteira de produtores e propostas de crédito.</p>
-        </div>
-        <a href="https://matheuscarvalhofarias.github.io/vertice-agro/#login" target="_blank" rel="noopener noreferrer">Abrir Vértice Agro ↗</a>
-      </div>
+      <div class="cs-archive"><div><p class="cs-kicker">PROJETO PUBLICADO</p><h3>Abra o Vértice Agro e confira os dados.</h3><p>Site, preview da branch develop e repositório estão públicos. Login demonstrativo aceita qualquer e-mail e senha.</p></div><a href="https://matheuscarvalhofarias.github.io/vertice-agro/" target="_blank" rel="noopener noreferrer">Abrir Vértice Agro ↗</a></div>
+      <p><a href="https://matheuscarvalhofarias.github.io/vertice-agro/develop/" target="_blank" rel="noopener noreferrer">Preview develop ↗</a> · <a href="https://github.com/matheuscarvalhofarias/vertice-agro" target="_blank" rel="noopener noreferrer">Repositório no GitHub ↗</a></p>
 
-      <div class="cs-tools">
-        <h3>Ferramentas e disciplinas</h3>
-        <ul>
-          <li>Product Design</li>
-          <li>UI / UX</li>
-          <li>Mapbox &amp; Camadas CAR</li>
-          <li>Visualização de Dados</li>
-          <li>Design System</li>
-          <li>Tema Claro &amp; Escuro</li>
-          <li>HTML / CSS / JS</li>
-        </ul>
-      </div>
+      <div class="cs-tools"><h3>Stack e disciplinas</h3><ul><li>React 19</li><li>TypeScript</li><li>Vite</li><li>Tailwind CSS</li><li>Mapbox GL</li><li>GeoServer / WMS</li><li>UI / UX</li><li>Testes automatizados</li></ul></div>
     </section>
 
     <section class="cs-chapter" id="resultado">
       <p class="cs-kicker">ENTREGA</p>
-      <h2>Fluxo ponta a ponta para análise fundiária e crédito rural.</h2>
-      <p class="cs-lead">A plataforma integra todas as frentes operacionais necessárias para avaliar imóveis rurais, produtores e operações financeiras em uma experiência rápida, rastreável e coerente do início ao fim.</p>
+      <h2>Dados públicos reais, com os limites da demonstração escritos.</h2>
+      <p class="cs-lead">O item “trabalho escravo” do Agrocheck consulta a lista suja real do MTE, com 503 empregadores. O restante do Agrocheck é simulado por produtor, e as “Consultas recentes” da home são 6 fazendas fictícias de demonstração. É um projeto pessoal de portfólio, não um sistema em produção de cliente.</p>
       <ul class="cs-deliverables">
-        <li>Login em tela dividida com identidade TecnologyX e alternância nativa de tema claro/escuro</li>
-        <li>Tela inicial com ticker de safras ao vivo, busca por CPF, CNPJ, CAR ou NIRF e histórico de consultas recentes</li>
-        <li>Dossiê em 7 abas integrado ao mapa Mapbox com Score de Risco em 5 dimensões, Desmatamento e camadas do CAR</li>
-        <li>Agrocheck em 9 frentes de verificação jurídica, fiscal, trabalhista e ambiental</li>
-        <li>Gestão integrada de Contatos &amp; Produtores e esteira de Contratos, Propostas e CPRs com conversão em sacas e exportação CSV</li>
+        <li>1.752 parcelas certificadas do SIGEF/INCRA clicáveis, com busca por nome, polígonos</li>
+        <li>Camadas GeoServer públicas e focos de queimada do INPE no mapa</li>
+        <li>Histórico INPE 2021–2025, lista suja real do MTE, clima, NASA POWER e dólar</li>
+        <li>Relatório em PDF com a área visível atual do mapa e legenda só das camadas ativas</li>
+        <li>Experiência mobile completa, 21/21 testes, Conventional Commits e preview automático da develop</li>
       </ul>
-      <div class="cs-reflection">
-        <p class="cs-kicker">CONCLUSÃO</p>
-        <h3>Da consulta do imóvel rural à formalização do crédito.</h3>
-        <p>O Vértice Agro conecta inteligência territorial, auditoria socioambiental e análise financeira em uma interface desenhada para decisões rápidas e seguras no agronegócio.</p>
-        <a class="cs-contact" href="mailto:matheusffarias.98@gmail.com">Vamos conversar sobre o Vértice Agro?</a>
-      </div>
+      <div class="cs-reflection"><p class="cs-kicker">CONCLUSÃO</p><h3>Prova de front-end com dado real, não só tela bonita.</h3><p>Reconstrução, integração de fontes públicas, cartografia interativa e honestidade sobre o que é simulado — tudo verificável no site e no repo.</p><a class="cs-contact" href="mailto:matheusffarias.98@gmail.com">Vamos conversar sobre o Vértice Agro?</a></div>
     </section>
 
     <section class="project-folders" aria-labelledby="explore-title">
