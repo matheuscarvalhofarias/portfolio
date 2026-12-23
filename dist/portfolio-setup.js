@@ -381,9 +381,11 @@
     rafPending = false;
     observer.disconnect();
     ensureExtraCards();
-    const anchors = document.querySelectorAll('a[data-framer-name="cvent"], a[data-framer-name="stardog"], a[data-framer-name="snoozefest"], a[data-framer-name="dishcovery"], a[data-framer-name="auditor-seo"], a[data-framer-name="herisca"]');
+    // No hover o Framer remove o data-framer-name do card; identifica tambem pelo href.
+    const slotByHref = { '/smarteye': 'cvent', '/skyviewer': 'stardog', '/vertice-agro': 'snoozefest', '/sonddar': 'dishcovery', '/auditor-seo': 'auditor-seo', '/herisca': 'herisca' };
+    const anchors = document.querySelectorAll('a[data-framer-name="cvent"], a[data-framer-name="stardog"], a[data-framer-name="snoozefest"], a[data-framer-name="dishcovery"], a[data-framer-name="auditor-seo"], a[data-framer-name="herisca"], a[href="/smarteye"], a[href="/skyviewer"], a[href="/vertice-agro"], a[href="/sonddar"], a[href="/auditor-seo"], a[href="/herisca"]');
     anchors.forEach(a => {
-      const slot = a.getAttribute('data-framer-name');
+      const slot = a.getAttribute('data-framer-name') || slotByHref[a.getAttribute('href')];
       const project = bySlot.get(slot);
       if (project) applyProject(a, project);
     });
@@ -407,7 +409,7 @@
   window.addEventListener('load', scheduleUpdate);
   // Framer re-renderiza a pill no hover com o texto da variante; reaplica o mapeamento certo.
   document.addEventListener('mouseover', (event) => {
-    if (event.target instanceof Element && event.target.closest('a[data-framer-name]')) scheduleUpdate();
+    if (event.target instanceof Element && event.target.closest('a:has(.framer-1cag6zr)')) scheduleUpdate();
   }, { passive: true });
   window.addEventListener('resize', scheduleUpdate, { passive: true });
   window.addEventListener('pageshow', scheduleUpdate);

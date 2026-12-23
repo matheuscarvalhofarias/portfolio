@@ -217,11 +217,11 @@ video {
 }
 
 /* Project previews fill the rounded media frame, including nested Framer wrappers. */
-a[data-framer-name] .framer-1cag6zr {
+a:has(.framer-1cag6zr) .framer-1cag6zr {
   overflow: hidden !important;
   isolation: isolate;
 }
-a[data-framer-name] .framer-1cag6zr div:has(video) {
+a:has(.framer-1cag6zr) .framer-1cag6zr div:has(video) {
   position: absolute !important;
   inset: 0 !important;
   width: 100% !important;
@@ -232,7 +232,7 @@ a[data-framer-name] .framer-1cag6zr div:has(video) {
   border-radius: inherit;
   overflow: hidden !important;
 }
-a[data-framer-name] .framer-1cag6zr video {
+a:has(.framer-1cag6zr) .framer-1cag6zr video {
   position: absolute !important;
   inset: 0 !important;
   display: block;
@@ -877,39 +877,46 @@ a[href^="./"] h2,
 a[href^="./"] h2 .framer-text { color: inherit; }
 
 /* 2026-12-22: cards sem fundo de selecao no hover, pills sem retangulo interno */
-a[data-framer-name] h2,
-a[data-framer-name]:hover h2,
-a[data-framer-name] h2 .framer-text,
-a[data-framer-name]:hover h2 .framer-text,
-a[data-framer-name] h2 mark,
-a[data-framer-name]:hover h2 mark {
+a:has(.framer-1cag6zr) h2,
+a:has(.framer-1cag6zr):hover h2,
+a:has(.framer-1cag6zr) h2 .framer-text,
+a:has(.framer-1cag6zr):hover h2 .framer-text,
+a:has(.framer-1cag6zr) h2 mark,
+a:has(.framer-1cag6zr):hover h2 mark {
   background-color: transparent !important;
   background-image: none !important;
   color: inherit !important;
   text-decoration: none !important;
 }
-a[data-framer-name] .framer-1vpehe2,
-a[data-framer-name]:hover .framer-1vpehe2,
-a[data-framer-name] .framer-1vpehe2 h6,
-a[data-framer-name]:hover .framer-1vpehe2 h6 {
+a:has(.framer-1cag6zr) .framer-1vpehe2,
+a:has(.framer-1cag6zr):hover .framer-1vpehe2,
+a:has(.framer-1cag6zr) .framer-1vpehe2 h6,
+a:has(.framer-1cag6zr):hover .framer-1vpehe2 h6 {
   background-color: transparent !important;
   background-image: none !important;
 }
 
 
 /* 2026-12-22: sem shrink/scale nos cards no hover */
-a[data-framer-name],
-a[data-framer-name]:hover,
-a[data-framer-name]:active,
-a[data-framer-name] .framer-15d8u3o,
-a[data-framer-name]:hover .framer-15d8u3o,
-a[data-framer-name] .framer-1cag6zr,
-a[data-framer-name]:hover .framer-1cag6zr,
-a[data-framer-name]:hover video {
+a:has(.framer-1cag6zr),
+a:has(.framer-1cag6zr):hover,
+a:has(.framer-1cag6zr):active,
+a:has(.framer-1cag6zr) .framer-15d8u3o,
+a:has(.framer-1cag6zr):hover .framer-15d8u3o,
+a:has(.framer-1cag6zr) .framer-1cag6zr,
+a:has(.framer-1cag6zr):hover .framer-1cag6zr,
+a:has(.framer-1cag6zr):hover video {
   transform: none !important;
 }
 .mf-press-card:hover,
 .mf-press-card:hover .mf-press-thumb img,
 .mf-press-card:hover .mf-press-play {
   transform: none !important;
+}
+
+/* 2026-12-22: card nao herda azul de link; seletor estrutural porque o Framer
+   remove data-framer-name no hover */
+a:has(.framer-1cag6zr) {
+  color: inherit !important;
+  text-decoration: none !important;
 }
